@@ -67,8 +67,8 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 .hero h1{font-size:clamp(36px,10.4vw,72px);line-height:1.04}
 .hero h1 span{display:block}
 .hero .lead{color:#d8d0c3}
-.photo{grid-area:photo;position:relative;height:min(52svh,400px);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.photo{grid-area:photo;position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,10,9,.35))}
 .hero .cta{grid-area:cta}
 .cta{display:grid;gap:12px;margin-top:26px}
@@ -83,7 +83,7 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 /* The difference */
 .diff .wrap{display:grid;gap:28px}
 .diff .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
-.diff .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.diff .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .vals{display:grid;gap:10px;margin:28px 0}
 .vals .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:16px 18px}
 .vals .card svg{grid-row:span 2}
@@ -167,8 +167,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
 
 /* Approach page */
 .appr .wrap{display:grid;gap:28px}
-.appr .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
-.appr .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.appr .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:420px;border:1px solid var(--line)}
+.appr .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .chap{padding-block:24px;border-bottom:1px solid var(--line)}
 .chap:first-child{padding-top:0}
 .chap h2{font-size:clamp(26px,6.4vw,36px);margin-bottom:10px}
@@ -204,7 +204,6 @@ footer .links a{font-size:14px;padding-block:8px}
   form{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}
   .full{grid-column:1/-1}
   .closer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:26px 30px}
-  .diff .pic,.appr .pic{aspect-ratio:16/10}
 }
 
 /* ---------- 900px and up: tablets in landscape, laptops ---------- */
@@ -227,7 +226,7 @@ footer .links a{font-size:14px;padding-block:8px}
   .hero .text{align-self:end}
   .hero .lead{font-size:19px}
   .hero .cta{margin-top:34px;align-self:start}
-  .photo{height:min(76svh,640px);align-self:center}
+  .photo{max-width:none;aspect-ratio:auto;height:min(76svh,640px);align-self:center}
   .diff .wrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,5vw,64px);align-items:center}
   .diff .pic{aspect-ratio:1/2;max-height:620px}
   .vals{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:34px 0}
@@ -254,7 +253,7 @@ footer .links a{font-size:14px;padding-block:8px}
   .prog .tag{left:32px}
   .prog h3{font-size:30px}
   .appr .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,64px);align-items:start}
-  .appr .pic{position:sticky;top:100px;aspect-ratio:3/5}
+  .appr .pic{position:sticky;top:100px;aspect-ratio:3/5;max-width:none}
   .chap{padding-block:28px}
   footer{text-align:left}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
