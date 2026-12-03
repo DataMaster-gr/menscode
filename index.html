@@ -140,6 +140,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
 .consent input{width:22px;height:22px;min-height:0;padding:0;flex:none;margin-top:1px;accent-color:var(--gold)}
 .consent a{color:var(--gold2)}
 .ok{background:rgba(201,169,106,.14);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}
+.ok.err{background:rgba(220,90,70,.12);border-color:rgba(220,90,70,.45)}
+.btn[disabled]{opacity:.65;cursor:progress}
 
 /* Services page */
 .pagehead{padding-bottom:0}
@@ -426,8 +428,9 @@ footer .links a{font-size:14px;padding-block:8px}
       <label class="full">Τηλέφωνο<input id="phone" type="tel" autocomplete="tel"></label>
       <label class="full">Μήνυμα<textarea id="msg" rows="4"></textarea></label>
       <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#home">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
-      <button class="btn full" type="submit" data-k="intro"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</button>
-      <button class="btn ghost full" type="submit" data-k="msg">Αποστολή μηνύματος</button>
+      <button class="btn full" type="submit" id="send"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</button>
+      <!-- Honeypot against spam bots: hidden from people, must stay empty -->
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <div class="ok full" id="ok" hidden></div>
     </form>
   </div></section>
@@ -559,14 +562,38 @@ footer .links a{font-size:14px;padding-block:8px}
     [document.querySelector('.hero .cta'),document.getElementById('contact'),document.querySelector('footer')].forEach(el=>io.observe(el));
   }
 
-  const f=document.getElementById('f'),ok=document.getElementById('ok');
-  f.addEventListener('submit',e=>{
+  /* ---------- Contact form: sends an email via Web3Forms (https://web3forms.com) ----------
+     Setup: create a free access key at web3forms.com with the inbox that should receive
+     the requests, and paste it below. Works on any static host; no server needed.
+     To use another form service (e.g. Formspree), change FORM_ENDPOINT and the payload. */
+  const FORM_ENDPOINT='https://api.web3forms.com/submit';
+  const FORM_ACCESS_KEY='YOUR-WEB3FORMS-ACCESS-KEY';
+
+  const f=document.getElementById('f'),ok=document.getElementById('ok'),send=document.getElementById('send');
+  const sendLabel=send.innerHTML;
+  const show=(msg,isErr)=>{ok.hidden=false;ok.classList.toggle('err',!!isErr);ok.textContent=msg;};
+  f.addEventListener('submit',async e=>{
     e.preventDefault();
-    const name=f.querySelector('#name'),email=f.querySelector('#email'),c=f.querySelector('#consent');
-    if(!name.value.trim()||!email.validity.valid||!email.value||!c.checked){ok.hidden=false;ok.textContent='Συμπλήρωσε ονοματεπώνυμο, έγκυρο email και αποδέξου την Πολιτική Απορρήτου.';return;}
-    const k=e.submitter&&e.submitter.dataset.k;
-    ok.hidden=false;
-    ok.textContent=(k==='intro'?'Ευχαριστώ! Το αίτημά σου για δωρεάν γνωριμία καταγράφηκε.':'Ευχαριστώ για το μήνυμά σου!')+' (Προεπισκόπηση: η φόρμα δεν είναι ακόμα συνδεδεμένη, οπότε δεν στάλθηκε τίποτα.)';
+    const v=id=>f.querySelector('#'+id).value.trim();
+    const email=f.querySelector('#email');
+    if(!v('name')||!email.value||!email.validity.valid||!f.querySelector('#consent').checked){
+      show('Συμπλήρωσε ονοματεπώνυμο, έγκυρο email και αποδέξου την Πολιτική Απορρήτου.',true);return;}
+    if(f.querySelector('#botcheck').checked)return;
+    if(FORM_ACCESS_KEY.startsWith('YOUR-')){
+      show('Η φόρμα δεν έχει ρυθμιστεί ακόμα (λείπει το access key), οπότε το μήνυμα δεν στάλθηκε.',true);return;}
+    send.disabled=true;send.textContent='Αποστολή…';
+    try{
+      const res=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:FORM_ACCESS_KEY,subject:'Νέο αίτημα δωρεάν γνωριμίας από το site MEN\'S CODE',
+          from_name:'MEN\'S CODE website',name:v('name'),email:v('email'),phone:v('phone')||'-',message:v('msg')||'-',
+          consent:'Αποδέχτηκε την Πολιτική Απορρήτου',botcheck:false})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||data.success===false)throw new Error(data.message||res.status);
+      f.reset();
+      show('Ευχαριστώ! Το μήνυμά σου στάλθηκε. Θα επικοινωνήσω μαζί σου σύντομα για να κανονίσουμε τη δωρεάν γνωριμία.');
+    }catch(err){
+      show('Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
+    }finally{send.disabled=false;send.innerHTML=sendLabel;}
   });
 }
 </script>
