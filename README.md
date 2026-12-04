@@ -19,7 +19,7 @@ Until the key is set, the form shows a "not configured" message and sends nothin
 
 The site sets no cookies and loads nothing from third parties (fonts are self-hosted in `fonts/`), so it shows an information-only notice, not a consent banner. The notice remembers its dismissal with one `localStorage` key (`mc-notice`).
 
-The policy is the `#privacy` view in `index.html`. Fill in the placeholders highlighted in red before launch: postal address, form email provider, hosting provider, retention period. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and replace the notice with a real consent banner.
+The policy is the `#privacy` view in `index.html`. Fill in the placeholders highlighted in red before launch: controller name and contact email, form email provider, inbox provider, hosting provider, retention period. Do not add a postal address or phone number (the controller is a private individual). If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and replace the notice with a real consent banner.
 
 ## Still pending from the client
 
