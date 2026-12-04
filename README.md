@@ -15,6 +15,12 @@ The form sends each request by email through [Web3Forms](https://web3forms.com),
 
 Until the key is set, the form shows a "not configured" message and sends nothing. A hidden honeypot field filters simple spam bots.
 
+## Privacy policy & cookies
+
+The site sets no cookies and loads nothing from third parties (fonts are self-hosted in `fonts/`), so it shows an information-only notice, not a consent banner. The notice remembers its dismissal with one `localStorage` key (`mc-notice`).
+
+The policy is the `#privacy` view in `index.html`. Fill in the placeholders highlighted in red before launch: postal address, form email provider, hosting provider, retention period. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and replace the notice with a real consent banner.
+
 ## Still pending from the client
 
 FAQ answers and the "Η προσέγγισή μου" texts (current text is a draft), contact details, privacy policy, final photos. A booking platform integration may be added later.

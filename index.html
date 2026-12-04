@@ -5,9 +5,206 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Men's Code</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Self-hosted fonts (Greek + Latin subsets): no requests to Google Fonts */
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-greek-0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-greek-0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-greek-0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-greek-0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-greek-3.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-ext-4.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-greek-6.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-ext-7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-greek-6.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-ext-7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Serif Display';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/noto-serif-display-latin-8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* VOICE premium, mature, minimal (client brief): black/charcoal, off-white, champagne gold
    IDEA the client's own black-and-gold brand, like a private members' card: dark, quiet, fine gold rules
    PICTURE the portrait photo from the client's mockups beside the hero message
@@ -191,6 +388,24 @@ footer img{width:64px;height:64px;border-radius:50%}
 footer .links{flex-wrap:wrap;justify-content:center;gap:4px 18px}
 footer .links a{font-size:14px;padding-block:8px}
 
+/* Privacy page */
+.legal .wrap{max-width:760px}
+.legal h2{font-size:clamp(24px,5.6vw,30px);margin:36px 0 12px}
+.legal p,.legal li{color:var(--soft);font-size:16px}
+.legal p{margin-top:12px}
+.legal ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.legal b{color:var(--ink);font-weight:600}
+.legal a{color:var(--gold2)}
+.legal code{font-size:14px;background:var(--panel2);padding:1px 6px;border-radius:6px}
+.todo{background:rgba(220,90,70,.18);color:#f0b0a4;padding:0 6px;border-radius:6px}
+
+/* Cookie notice (information only: the site sets no cookies) */
+.notice{position:fixed;left:0;right:0;bottom:0;z-index:28;padding:14px max(var(--gut),env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));background:var(--panel2);border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.notice[hidden]{display:none}
+.notice p{flex:1 1 260px}
+.notice a{color:var(--gold2)}
+.notice .btn{width:auto;min-height:42px;padding:0 20px;font-size:15px}
+
 /* ---------- 640px and up: large phones in landscape, small tablets ---------- */
 @media(min-width:640px){
   .band{padding-block:72px}
@@ -205,6 +420,8 @@ footer .links a{font-size:14px;padding-block:8px}
   .card{padding:22px}
   form{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}
   .full{grid-column:1/-1}
+  .notice{justify-content:center}
+  .notice p{flex:0 1 auto}
   .closer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:26px 30px}
 }
 
@@ -427,7 +644,7 @@ footer .links a{font-size:14px;padding-block:8px}
       <label>Email *<input id="email" type="email" required autocomplete="email"></label>
       <label class="full">Τηλέφωνο<input id="phone" type="tel" autocomplete="tel"></label>
       <label class="full">Μήνυμα<textarea id="msg" rows="4"></textarea></label>
-      <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#home">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
+      <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#privacy">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
       <button class="btn full" type="submit" id="send"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</button>
       <!-- Honeypot against spam bots: hidden from people, must stay empty -->
       <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
@@ -520,11 +737,83 @@ footer .links a{font-size:14px;padding-block:8px}
   </div></section>
 </main>
 
+<!-- =================== ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ & COOKIES =================== -->
+<!-- Τα πεδία σε [αγκύλες] πρέπει να συμπληρωθούν πριν τη δημοσίευση. -->
+<main data-view="privacy" hidden>
+  <section class="band pagehead"><div class="wrap">
+    <div class="kicker">GDPR</div>
+    <h1>Πολιτική Απορρήτου &amp; Cookies</h1>
+    <p class="lead">Τελευταία ενημέρωση: 4 Δεκεμβρίου 2026</p>
+  </div></section>
+  <section class="band legal"><div class="wrap">
+    <p>Σέβομαι την ιδιωτικότητά σου. Η παρούσα πολιτική εξηγεί ποια προσωπικά δεδομένα συλλέγονται μέσω του ιστότοπου MEN'S CODE, για ποιο σκοπό, πόσο διατηρούνται και ποια δικαιώματα έχεις, σύμφωνα με τον Γενικό Κανονισμό για την Προστασία Δεδομένων (ΕΕ) 2016/679 (GDPR) και τον ν. 4624/2019.</p>
+
+    <h2>1. Υπεύθυνος επεξεργασίας</h2>
+    <p>Υπεύθυνος επεξεργασίας είναι ο <b>[Ονοματεπώνυμο]</b>, ιδιώτης, που παρέχει υπηρεσίες προσωπικής καθοδήγησης με την επωνυμία MEN'S CODE.</p>
+    <ul>
+      <li>Email: <a href="mailto:">[Email]</a></li>
+      <li>Τηλέφωνο: <a href="tel:">[Τηλέφωνο]</a></li>
+      <li>Ταχυδρομική διεύθυνση: <span class="todo">[Διεύθυνση]</span></li>
+    </ul>
+
+    <h2>2. Ποια δεδομένα συλλέγονται</h2>
+    <p><b>Φόρμα επικοινωνίας.</b> Όταν στέλνεις τη φόρμα, συλλέγονται το ονοματεπώνυμο, το email, το τηλέφωνο (προαιρετικά), το μήνυμά σου και η επιβεβαίωση ότι αποδέχτηκες την παρούσα πολιτική. Παρακαλώ μη συμπεριλαμβάνεις στο μήνυμα ευαίσθητα στοιχεία, όπως πληροφορίες υγείας, που δεν χρειάζονται για να επικοινωνήσουμε.</p>
+    <p><b>Τεχνικά δεδομένα.</b> Όπως κάθε ιστότοπος, ο διακομιστής φιλοξενίας καταγράφει αυτόματα βασικά τεχνικά στοιχεία κάθε επίσκεψης (διεύθυνση IP, ημερομηνία και ώρα, σελίδα, τύπο φυλλομετρητή) για λόγους ασφάλειας και ορθής λειτουργίας.</p>
+    <p>Ο ιστότοπος <b>δεν</b> χρησιμοποιεί εργαλεία στατιστικών (analytics), διαφημιστικά ή κοινωνικά plugins, ούτε cookies παρακολούθησης.</p>
+
+    <h2>3. Σκοπός και νομική βάση</h2>
+    <ul>
+      <li><b>Απάντηση στο αίτημά σου και οργάνωση της δωρεάν γνωριμίας:</b> λήψη μέτρων πριν από τη σύναψη σύμβασης, κατόπιν αιτήματός σου (άρθρο 6 παρ. 1 στοιχ. β΄ GDPR).</li>
+      <li><b>Ασφάλεια και λειτουργία του ιστότοπου (τεχνικά δεδομένα):</b> έννομο συμφέρον (άρθρο 6 παρ. 1 στοιχ. στ΄ GDPR).</li>
+    </ul>
+    <p>Τα δεδομένα σου δεν χρησιμοποιούνται για διαφήμιση, δεν πωλούνται και δεν χρησιμοποιούνται για αυτοματοποιημένη λήψη αποφάσεων ή κατάρτιση προφίλ.</p>
+
+    <h2>4. Αποδέκτες</h2>
+    <p>Τα δεδομένα σου τα βλέπω μόνο εγώ. Για τη λειτουργία του ιστότοπου χρησιμοποιούνται οι παρακάτω πάροχοι, που ενεργούν ως εκτελούντες την επεξεργασία για λογαριασμό μου:</p>
+    <ul>
+      <li>Πάροχος αποστολής της φόρμας μέσω email: <span class="todo">[Πάροχος]</span></li>
+      <li>Πάροχος φιλοξενίας του ιστότοπου: <span class="todo">[Πάροχος φιλοξενίας]</span></li>
+      <li>Πάροχος email για τη λήψη και απάντηση των μηνυμάτων: Google (Gmail)</li>
+    </ul>
+    <p>Κάποιοι πάροχοι μπορεί να επεξεργάζονται δεδομένα εκτός Ευρωπαϊκού Οικονομικού Χώρου. Σε αυτή την περίπτωση η διαβίβαση γίνεται με τις κατάλληλες εγγυήσεις του GDPR, όπως απόφαση επάρκειας ή τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής.</p>
+    <p>Οι γραμματοσειρές του ιστότοπου φιλοξενούνται στον ίδιο διακομιστή, οπότε δεν στέλνεται κανένα στοιχείο σου σε τρίτους (π.χ. Google Fonts) όταν ανοίγεις τη σελίδα.</p>
+
+    <h2>5. Πόσο διατηρούνται</h2>
+    <ul>
+      <li>Μηνύματα της φόρμας: για όσο χρειάζεται για να απαντήσω και να οργανώσουμε τη γνωριμία, και το πολύ <span class="todo">[12 μήνες]</span> αν δεν προκύψει συνεργασία. Αν συνεργαστούμε, ισχύουν οι όροι της συνεργασίας μας.</li>
+      <li>Τεχνικά αρχεία καταγραφής: σύμφωνα με την πολιτική του παρόχου φιλοξενίας, συνήθως λίγες εβδομάδες.</li>
+    </ul>
+
+    <h2>6. Cookies και τοπική αποθήκευση</h2>
+    <p>Ο ιστότοπος <b>δεν χρησιμοποιεί cookies</b>. Αποθηκεύει μόνο μία μικρή ένδειξη στον φυλλομετρητή σου (local storage, κλειδί <code>mc-notice</code>), για να θυμάται ότι έκλεισες την ενημέρωση για τα cookies και να μην την εμφανίζει ξανά. Δεν περιέχει προσωπικά δεδομένα, δεν στέλνεται πουθενά και μπορείς να τη διαγράψεις από τις ρυθμίσεις του φυλλομετρητή σου. Επειδή είναι απολύτως απαραίτητη για τη λειτουργία που ζήτησες, δεν απαιτείται συγκατάθεση.</p>
+    <p>Αν στο μέλλον προστεθούν εργαλεία που χρησιμοποιούν cookies (π.χ. στατιστικά ή σύστημα κρατήσεων), η πολιτική θα ενημερωθεί και θα ζητείται η συγκατάθεσή σου πριν ενεργοποιηθούν.</p>
+
+    <h2>7. Τα δικαιώματά σου</h2>
+    <p>Έχεις δικαίωμα πρόσβασης στα δεδομένα σου, διόρθωσης, διαγραφής, περιορισμού της επεξεργασίας, φορητότητας και εναντίωσης στην επεξεργασία που βασίζεται σε έννομο συμφέρον. Για να ασκήσεις οποιοδήποτε δικαίωμα, στείλε email στο <a href="mailto:">[Email]</a>. Θα απαντήσω μέσα σε έναν μήνα.</p>
+    <p>Αν θεωρείς ότι η επεξεργασία παραβιάζει τη νομοθεσία, μπορείς να υποβάλεις καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (Κηφισίας 1-3, 115 23 Αθήνα, <a href="https://www.dpa.gr">www.dpa.gr</a>).</p>
+
+    <h2>8. Ασφάλεια</h2>
+    <p>Ο ιστότοπος λειτουργεί με κρυπτογραφημένη σύνδεση (HTTPS) και η πρόσβαση στα μηνύματα επιτρέπεται μόνο σε μένα. Η διακριτικότητα είναι βασική αρχή της δουλειάς μου.</p>
+
+    <h2>9. Ανήλικοι</h2>
+    <p>Οι υπηρεσίες απευθύνονται σε ενήλικες. Δεν συλλέγω εν γνώσει μου δεδομένα ατόμων κάτω των 18 ετών.</p>
+
+    <h2>10. Αλλαγές</h2>
+    <p>Η πολιτική μπορεί να ενημερωθεί όταν αλλάξει ο τρόπος λειτουργίας του ιστότοπου. Η ημερομηνία τελευταίας ενημέρωσης αναγράφεται στην αρχή της σελίδας.</p>
+  </div></section>
+</main>
+
 <footer class="band"><div class="wrap">
   <a href="#home"><img src="img/logo.jpg" alt="MEN'S CODE"></a>
-  <div class="links"><a href="#home">Αρχική</a><a href="#services">Υπηρεσίες</a><a href="#approach">Η προσέγγισή μου</a><a href="#contact">Επικοινωνία</a></div>
+  <div class="links"><a href="#home">Αρχική</a><a href="#services">Υπηρεσίες</a><a href="#approach">Η προσέγγισή μου</a><a href="#contact">Επικοινωνία</a><a href="#privacy">Πολιτική Απορρήτου &amp; Cookies</a></div>
   <span>© 2026 MEN'S CODE · Dating &amp; Relationship Coaching</span>
 </div></footer>
+
+<!-- Cookie notice: information only, the site sets no cookies -->
+<div class="notice" id="notice" role="region" aria-label="Ενημέρωση για cookies" hidden>
+  <p>Ο ιστότοπος δεν χρησιμοποιεί cookies ούτε εργαλεία παρακολούθησης. <a href="#privacy">Πολιτική Απορρήτου &amp; Cookies</a></p>
+  <button class="btn" type="button" id="notice-ok">Εντάξει</button>
+</div>
 
 <!-- Sticky CTA, phones only -->
 <div class="bar" id="bar"><a class="btn" href="#contact"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15'</a></div>
@@ -555,6 +844,12 @@ footer .links a{font-size:14px;padding-block:8px}
     current=v;
   };
   addEventListener('hashchange',route);route();
+
+  const notice=document.getElementById('notice');
+  let seenNotice=false;
+  try{seenNotice=localStorage.getItem('mc-notice')==='1';}catch(e){}
+  if(!seenNotice)notice.hidden=false;
+  document.getElementById('notice-ok').addEventListener('click',()=>{notice.hidden=true;try{localStorage.setItem('mc-notice','1');}catch(e){}});
 
   const bar=document.getElementById('bar'),seen=new Set();
   if('IntersectionObserver' in window){
