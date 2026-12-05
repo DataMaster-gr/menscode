@@ -21,6 +21,14 @@ The site sets no cookies, stores nothing in the browser and loads nothing from t
 
 The policy is the `#privacy` view in `index.html`. Fill in the placeholders highlighted in red before launch: controller name and contact email, form email provider, inbox provider, hosting provider, retention period. Do not add a postal address or phone number (the controller is a private individual). If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
 
+## SEO & metadata
+
+- The domain is not final. All absolute URLs use `https://menscode.gr` (canonical, Open Graph, structured data in `index.html`, plus `robots.txt` and `sitemap.xml`). If the site goes live on another domain, find & replace `https://menscode.gr` in those three files.
+- `img/og-image.jpg` (1200×630) is the preview image shown when the link is shared; `img/favicon-32.png` and `img/apple-touch-icon.png` are the browser and home-screen icons.
+- The structured data (JSON-LD in the `<head>`) lists the services and prices. If a price changes, update it there too.
+- Each view sets its own browser title and description from the `meta` table in the script.
+- After launch: add the site to Google Search Console and submit `sitemap.xml`.
+
 ## Still pending from the client
 
 FAQ answers and the "Η προσέγγισή μου" texts (current text is a draft), contact details, privacy policy, final photos. A booking platform integration may be added later.
