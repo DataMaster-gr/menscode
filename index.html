@@ -541,6 +541,12 @@ footer .wrap{display:grid;justify-items:center;gap:18px}
 footer img{width:64px;height:64px;border-radius:50%}
 footer .links{flex-wrap:wrap;justify-content:center;gap:4px 18px}
 footer .links a{font-size:14px;padding-block:8px}
+footer p{margin:0}
+.fmeta{display:grid;gap:6px}
+.credit{font-size:13px;opacity:.85}
+@media(min-width:900px){.fmeta{text-align:right}}
+.credit a{color:var(--gold2);text-decoration:none}
+.credit a:hover{text-decoration:underline}
 
 /* Privacy page */
 .legal .wrap{max-width:760px}
@@ -933,7 +939,7 @@ h1:focus{outline:none}
     <p>Τα δεδομένα σας τα βλέπω μόνο εγώ. Για τη λειτουργία του ιστότοπου χρησιμοποιούνται οι παρακάτω πάροχοι, που ενεργούν ως εκτελούντες την επεξεργασία για λογαριασμό μου:</p>
     <ul>
       <li>Πάροχος αποστολής της φόρμας μέσω email: <span class="todo">[Πάροχος]</span></li>
-      <li>Πάροχος φιλοξενίας του ιστότοπου: <span class="todo">[Πάροχος φιλοξενίας]</span></li>
+      <li>Φιλοξενία του ιστότοπου: HappyByte (Ελλάδα), με διακομιστές εντός ΕΕ, μέσω του κατασκευαστή και διαχειριστή του ιστότοπου DataMaster (<a href="https://datamaster.gr">datamaster.gr</a>).</li>
       <li>Πάροχος email για τη λήψη και απάντηση των μηνυμάτων: <span class="todo">[Πάροχος email]</span></li>
     </ul>
     <p>Κάποιοι πάροχοι μπορεί να επεξεργάζονται δεδομένα εκτός Ευρωπαϊκού Οικονομικού Χώρου. Σε αυτή την περίπτωση η διαβίβαση γίνεται με τις κατάλληλες εγγυήσεις του GDPR, όπως απόφαση επάρκειας ή τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής.</p>
@@ -967,7 +973,10 @@ h1:focus{outline:none}
 <footer class="band"><div class="wrap">
   <a href="#home"><img src="img/logo.jpg" alt="MEN'S CODE, αρχική σελίδα" width="360" height="360" loading="lazy" decoding="async"></a>
   <div class="links" role="navigation" aria-label="Σύνδεσμοι υποσέλιδου"><a href="#home">Αρχική</a><a href="#services">Υπηρεσίες</a><a href="#approach">Η προσέγγισή μου</a><a href="#contact">Επικοινωνία</a><a href="#privacy">Πολιτική Απορρήτου &amp; Cookies</a></div>
+  <div class="fmeta">
   <p>© 2026 MEN'S CODE · <span lang="en">Dating &amp; Relationship Coaching</span></p>
+  <p class="credit">Σχεδιασμός &amp; ανάπτυξη: <a href="https://datamaster.gr">DataMaster</a></p>
+  </div>
 </div></footer>
 
 <!-- Sticky CTA, phones only -->
