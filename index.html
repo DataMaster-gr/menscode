@@ -438,6 +438,8 @@ footer .links a{font-size:14px;padding-block:8px}
   .links a{font-size:15px;padding-block:6px}
   .links a:hover{color:var(--ink);border-color:var(--gold)}
   .btn.navcta{display:inline-flex;min-height:42px;padding:0 18px;font-size:15px}
+  .btn.navcta{white-space:nowrap}
+  .brand span{display:none}
   .hero .kicker::after{display:block}
   .bar{display:none}
   .hero{padding-top:0}
@@ -479,6 +481,10 @@ footer .links a{font-size:14px;padding-block:8px}
 }
 
 /* ---------- Hover motion, only where a real pointer exists ---------- */
+@media(min-width:1100px){
+  .brand span{display:inline}
+}
+
 @media(hover:hover) and (pointer:fine){
   .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
   .ghost:hover{background:rgba(201,169,106,.12)}
@@ -522,7 +528,7 @@ footer .links a{font-size:14px;padding-block:8px}
 <nav><div class="wrap">
   <a class="brand" href="#home"><img src="img/logo.jpg" alt="Λογότυπο MEN'S CODE"><span>MEN'S CODE</span></a>
   <div class="links"><a href="#home" data-nav="home">Αρχική</a><a href="#services" data-nav="services">Υπηρεσίες</a><a href="#approach" data-nav="approach">Η προσέγγισή μου</a></div>
-  <a class="btn navcta" href="#contact">Κλείσε δωρεάν γνωριμία</a>
+  <a class="btn navcta" href="#contact">Κλείσε δωρεάν γνωριμία 15 λεπτών</a>
 </div></nav>
 
 <!-- =================== ΣΕΛΙΔΑ 1: ΑΡΧΙΚΗ =================== -->
@@ -537,7 +543,7 @@ footer .links a{font-size:14px;padding-block:8px}
     </div>
     <!-- Φωτογραφία από τα mockups του πελάτη. Αντικαταστήστε με την τελική φωτογραφία υψηλής ανάλυσης. -->
     <div class="photo"><img src="img/portrait.jpg" alt="Άνδρας σε σκεπτική στάση"></div>
-    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία</a><a class="btn ghost" href="#services">Ανακάλυψε τις υπηρεσίες</a></div>
+    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 15 λεπτών</a><a class="btn ghost" href="#services">Ανακάλυψε τις υπηρεσίες</a></div>
   </div></section>
 
   <!-- 02 THE MEN'S CODE DIFFERENCE -->
@@ -645,7 +651,7 @@ footer .links a{font-size:14px;padding-block:8px}
       <label class="full">Τηλέφωνο<input id="phone" type="tel" autocomplete="tel"></label>
       <label class="full">Μήνυμα<textarea id="msg" rows="4"></textarea></label>
       <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#privacy">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
-      <button class="btn full" type="submit" id="send"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία</button>
+      <button class="btn full" type="submit" id="send"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</button>
       <!-- Honeypot against spam bots: hidden from people, must stay empty -->
       <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <div class="ok full" id="ok" hidden></div>
@@ -682,7 +688,7 @@ footer .links a{font-size:14px;padding-block:8px}
           <li>6 online συνεδρίες διάρκειας 45–60 λεπτών</li>
           <li>Προσωπικό πλάνο βελτίωσης</li>
         </ul>
-        <a class="btn ghost" href="#contact">Κλείσε δωρεάν γνωριμία</a>
+        <a class="btn ghost" href="#contact">Κλείσε δωρεάν γνωριμία 15 λεπτών</a>
       </div>
       <div class="prog card pick">
         <span class="tag">Πιο ολοκληρωμένη εμπειρία</span>
@@ -696,13 +702,13 @@ footer .links a{font-size:14px;padding-block:8px}
           <li>10 online συνεδρίες διάρκειας 45–60 λεπτών</li>
           <li>Προσωπικό πλάνο βελτίωσης</li>
         </ul>
-        <a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία</a>
+        <a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 15 λεπτών</a>
       </div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <div class="closer"><p>Δεν είσαι σίγουρος ποια υπηρεσία σου ταιριάζει;</p><a class="btn" href="#contact"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία</a></div>
+    <div class="closer"><p>Δεν είσαι σίγουρος ποια υπηρεσία σου ταιριάζει;</p><a class="btn" href="#contact"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</a></div>
   </div></section>
 </main>
 
@@ -733,7 +739,7 @@ footer .links a{font-size:14px;padding-block:8px}
   </div></section>
   <section class="band alt final"><div class="wrap">
     <h2>Let's work on your <em>next chapter.</em></h2>
-    <div class="cta" style="justify-content:center"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία</a></div>
+    <div class="cta" style="justify-content:center"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 15 λεπτών</a></div>
   </div></section>
 </main>
 
@@ -814,7 +820,7 @@ footer .links a{font-size:14px;padding-block:8px}
 </div>
 
 <!-- Sticky CTA, phones only -->
-<div class="bar" id="bar"><a class="btn" href="#contact"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία</a></div>
+<div class="bar" id="bar"><a class="btn" href="#contact"><svg><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 15 λεπτών</a></div>
 
 <script>
 {
