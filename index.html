@@ -428,7 +428,7 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 /* Cards + premium hover (hover only on devices that can hover) */
 .card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s,background .45s}
 .alt .card{background:var(--bg)}
-.card svg.i{transition:transform .45s var(--ease)}
+.card svg.i{transition:transform .45s var(--ease),stroke .45s,filter .45s}
 .card .price{transition:transform .45s var(--ease),box-shadow .45s}
 
 /* The difference */
@@ -642,7 +642,7 @@ footer p{margin:0}
   .ghost:hover{background:rgba(201,169,106,.12)}
   .card:hover,.card:focus-within{transform:translateY(-6px);border-color:rgba(232,207,152,.7);background:linear-gradient(180deg,#221d17,var(--panel2) 60%);box-shadow:0 18px 40px -22px rgba(201,169,106,.45),inset 0 1px 0 rgba(232,207,152,.25)}
   .alt .card:hover,.alt .card:focus-within{background:linear-gradient(180deg,#1d1914,var(--bg) 60%)}
-  .card:hover svg.i{transform:translateY(-2px) rotate(-4deg)}
+  .card:hover svg.i{transform:translateY(-3px) rotate(-6deg) scale(1.12);stroke:var(--gold2);filter:drop-shadow(0 4px 8px rgba(201,169,106,.45))}
   .card:hover .price,.card:focus-within .price{transform:scale(1.05);box-shadow:0 6px 18px -6px rgba(201,169,106,.6)}
   .list .card:hover,.list .card:focus-within{transform:translateX(6px)}
   details{transition:border-color .3s}
