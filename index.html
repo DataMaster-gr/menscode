@@ -370,7 +370,7 @@
 :root{color-scheme:dark;--bg:#0b0a09;--panel:#151311;--panel2:#1c1916;--ink:#f4efe6;--soft:#b9b0a3;--gold:#c9a96a;--gold2:#e8cf98;--line:rgba(201,169,106,.28);--ease:cubic-bezier(.2,.7,.2,1);--gut:max(5vw,18px);--barh:76px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:calc(var(--barh) + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
 h1,h2,h3,p,b,li,dd,summary,.btn{overflow-wrap:break-word}
 h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
 h2{font-size:clamp(30px,7.6vw,48px)}
@@ -503,13 +503,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
 
 /* Services page */
 .pagehead{padding-bottom:0}
+.pagehead + .band{padding-top:clamp(36px,5vw,56px)}
 .pagehead h1{font-size:clamp(36px,9.6vw,64px)}
 .offers{display:grid;gap:14px;margin-top:28px}
 .offer{display:flex;flex-direction:column;gap:12px}
 .offer .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
 .offer h3{font-size:21px;letter-spacing:.02em}
 .price{font-family:"Noto Serif Display",serif;font-size:28px;color:#17130c;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:12px;padding:2px 12px;white-space:nowrap;flex:none}
-.offer dl{margin:0;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.offer dl{margin:0;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+/* Offer details: a "Τι περιλαμβάνει" toggle on phones, always open from 640px (set by the script) */
+.offer details.more{margin:auto 0 0;border:0;border-radius:0;background:none}
+.offer details.more summary{min-height:44px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--gold2)}
+.offer details.more[open] summary{display:none}
 .offer dt{font-size:13px;color:var(--gold);font-weight:600}
 .offer dd{margin:2px 0 0;color:var(--soft);font-size:15px}
 .progs{display:grid;gap:26px;margin-top:34px}
@@ -520,6 +525,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
 .prog small{display:block;color:var(--gold);font-size:13px;letter-spacing:.1em}
 .prog h3{font-size:28px}
 .prog ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.prog .btn{margin-top:auto}
 .prog li{display:flex;gap:12px;color:var(--soft)}
 .prog li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
 .closer{display:grid;gap:18px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel2)}
@@ -557,7 +563,7 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--soft);fon
 footer .wrap{display:grid;justify-items:center;gap:18px}
 footer img{width:64px;height:64px;border-radius:50%}
 footer .links{flex-wrap:wrap;justify-content:center;gap:4px 18px}
-footer .links a{font-size:14px;padding-block:8px}
+footer .links a{font-size:14px;padding-block:12px}
 footer p{margin:0}
 .fmeta{display:grid;gap:6px}
 .credit{font-size:13px;opacity:.85}
@@ -719,6 +725,18 @@ footer p{margin:0}
   .vals .card,.vals .card:nth-child(4),.vals .card:last-child{grid-column:auto}
 }
 
+/* ---------- 1800px and up: big monitors (1920, 2560, ultrawide): wider page, slightly larger text ---------- */
+@media(min-width:1800px){
+  .wrap{max-width:1360px}
+  .legal .wrap{max-width:820px}
+  body{font-size:17px}
+  .lead,.chap p,.final p:not(.tag){font-size:18px}
+  .hero .lead{font-size:20.5px}
+  .hero h1{font-size:min(84px,10.5svh)}
+  .photo{height:clamp(260px,calc(100svh - 170px),720px)}
+  h2{font-size:52px}
+}
+
 /* ---------- Hover motion, only where a real pointer exists ---------- */
 
 @media(hover:hover) and (pointer:fine){
@@ -792,7 +810,7 @@ h1:focus{outline:none}
     <div class="text">
       <div class="kicker" lang="en">PERSONAL DATING &amp; RELATIONSHIP COACHING</div>
       <h1 lang="en"><span>NOT JUST ADVICE.</span><span class="gold">PERSONAL EXPERIENCE.</span></h1>
-      <p class="lead">Προσωπική καθοδήγηση για άνδρες 30–50 στις γνωριμίες, την επικοινωνία και τις σχέσεις. Πραγματικές καταστάσεις, εξατομικευμένη ανάλυση και πρακτική εξάσκηση.</p>
+      <p class="lead">Προσωπική καθοδήγηση για άνδρες <span class="nw">30–50</span> στις γνωριμίες, την επικοινωνία και τις σχέσεις. Πραγματικές καταστάσεις, εξατομικευμένη ανάλυση και πρακτική εξάσκηση.</p>
     </div>
     <!-- Φωτογραφία από τα mockups του πελάτη. Αντικαταστήστε με την τελική φωτογραφία υψηλής ανάλυσης. -->
     <div class="photo"><img src="img/portrait.jpg" alt="Άνδρας 30–50 σε σκεπτική στάση, σκέφτεται τις γνωριμίες και τις σχέσεις του" width="365" height="677" fetchpriority="high"></div>
@@ -923,12 +941,12 @@ h1:focus{outline:none}
     <div class="kicker" lang="en">A. ONE-OFF SERVICES</div>
     <h2>Εξατομικευμένες υπηρεσίες για συγκεκριμένες ανάγκες</h2>
     <div class="offers" id="offers">
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-person"/></svg><div class="price">90€</div></div><h3 lang="en">MIRROR ME</h3><p style="color:var(--soft)">Ολοκληρωμένη προσωπική αξιολόγηση του τρόπου που επικοινωνείς, παρουσιάζεις τον εαυτό σου και συμπεριφέρεσαι σε νέες γνωριμίες.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Ψηφιακό ερωτηματολόγιο και αξιολόγηση αυτοπαρουσίασης, επικοινωνιακού στυλ, συμπεριφοράς σε νέες γνωριμίες και σημείων προς βελτίωση.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Digital Mirror Report με προσωπική ανάλυση και πρακτικές προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Ερωτηματολόγιο και online συνάντηση έως 60 λεπτά.</dd></div></dl></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><div class="price">75€</div></div><h3 lang="en">DATING PROFILE ANALYSIS</h3><p style="color:var(--soft)">Αξιολόγηση και βελτιστοποίηση του προφίλ σου σε εφαρμογές γνωριμιών, για μια πιο ελκυστική και αυθεντική παρουσία.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Αξιολόγηση dating profile, φωτογραφιών, bio και πρώτης εντύπωσης. Προτάσεις για πιο αυθεντική και αποτελεσματική παρουσία.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Dating Profile Analysis Report με συγκεκριμένες παρατηρήσεις και προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή προφίλ/υλικού, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">COMMUNICATION &amp; BEHAVIOUR ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης σε όλα τα επίπεδα επικοινωνίας και συμπεριφοράς.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης, επικοινωνίας, συμπεριφορών και πιθανών σημείων προβληματισμού.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο feedback και προτάσεις για τα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">CHAT ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση μιας υπάρχουσας συνομιλίας, ώστε να κατανοήσεις καλύτερα τον τρόπο που προσεγγίζεις και επικοινωνείς.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση μίας υπάρχουσας συνομιλίας: προσέγγιση, μηνύματα, ροή, εξέλιξη και πιθανά λάθη ή χαμένες ευκαιρίες.</dd></div><div><dt>Παραδοτέο</dt><dd>Προσωπική ανάλυση με σχόλια και πρακτικές προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή συνομιλίας, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg><div class="price">125€</div></div><h3 lang="en">COMMUNICATION SIMULATOR &amp; CHAT ANALYSIS</h3><p style="color:var(--soft)">Πρακτική προσομοίωση επικοινωνίας για online dating με νέο match και αναλυτική αξιολόγηση της προσέγγισής σου.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Προσομοίωση επικοινωνίας μετά από νέο match, εξάσκηση σε μηνύματα και αντιδράσεις, αξιολόγηση επιλογών και προσωπικό feedback.</dd></div><div><dt>Παραδοτέο</dt><dd>Αξιολόγηση επικοινωνιακής προσέγγισης και εξατομικευμένες προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Online simulator έως 30 λεπτά και προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><div class="price">65€</div></div><h3 lang="en">CONNECTION STRATEGY</h3><p style="color:var(--soft)">Εξατομικευμένο πλάνο για συγκεκριμένη γνωριμία, πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</p><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή περίπτωσης και στρατηγική για πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο πλάνο προσέγγισης και συγκεκριμένα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-person"/></svg><div class="price">90€</div></div><h3 lang="en">MIRROR ME</h3><p style="color:var(--soft)">Ολοκληρωμένη προσωπική αξιολόγηση του τρόπου που επικοινωνείς, παρουσιάζεις τον εαυτό σου και συμπεριφέρεσαι σε νέες γνωριμίες.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ψηφιακό ερωτηματολόγιο και αξιολόγηση αυτοπαρουσίασης, επικοινωνιακού στυλ, συμπεριφοράς σε νέες γνωριμίες και σημείων προς βελτίωση.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Digital Mirror Report με προσωπική ανάλυση και πρακτικές προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Ερωτηματολόγιο και online συνάντηση έως 60 λεπτά.</dd></div></dl></details></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><div class="price">75€</div></div><h3 lang="en">DATING PROFILE ANALYSIS</h3><p style="color:var(--soft)">Αξιολόγηση και βελτιστοποίηση του προφίλ σου σε εφαρμογές γνωριμιών, για μια πιο ελκυστική και αυθεντική παρουσία.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Αξιολόγηση dating profile, φωτογραφιών, bio και πρώτης εντύπωσης. Προτάσεις για πιο αυθεντική και αποτελεσματική παρουσία.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Dating Profile Analysis Report με συγκεκριμένες παρατηρήσεις και προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή προφίλ/υλικού, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">COMMUNICATION &amp; BEHAVIOUR ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης σε όλα τα επίπεδα επικοινωνίας και συμπεριφοράς.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης, επικοινωνίας, συμπεριφορών και πιθανών σημείων προβληματισμού.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο feedback και προτάσεις για τα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">CHAT ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση μιας υπάρχουσας συνομιλίας, ώστε να κατανοήσεις καλύτερα τον τρόπο που προσεγγίζεις και επικοινωνείς.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση μίας υπάρχουσας συνομιλίας: προσέγγιση, μηνύματα, ροή, εξέλιξη και πιθανά λάθη ή χαμένες ευκαιρίες.</dd></div><div><dt>Παραδοτέο</dt><dd>Προσωπική ανάλυση με σχόλια και πρακτικές προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή συνομιλίας, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg><div class="price">125€</div></div><h3 lang="en">COMMUNICATION SIMULATOR &amp; CHAT ANALYSIS</h3><p style="color:var(--soft)">Πρακτική προσομοίωση επικοινωνίας για online dating με νέο match και αναλυτική αξιολόγηση της προσέγγισής σου.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Προσομοίωση επικοινωνίας μετά από νέο match, εξάσκηση σε μηνύματα και αντιδράσεις, αξιολόγηση επιλογών και προσωπικό feedback.</dd></div><div><dt>Παραδοτέο</dt><dd>Αξιολόγηση επικοινωνιακής προσέγγισης και εξατομικευμένες προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Online simulator έως 30 λεπτά και προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
+      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><div class="price">65€</div></div><h3 lang="en">CONNECTION STRATEGY</h3><p style="color:var(--soft)">Εξατομικευμένο πλάνο για συγκεκριμένη γνωριμία, πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή περίπτωσης και στρατηγική για πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο πλάνο προσέγγισης και συγκεκριμένα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
     </div>
   </div></section>
 
@@ -1103,6 +1121,11 @@ h1:focus{outline:none}
   };
   addEventListener('hashchange',route);route();
 
+  /* Service details: folded behind "Τι περιλαμβάνει" on phones, always open on wider screens */
+  const wide=matchMedia('(min-width:640px)');
+  const setMore=()=>document.querySelectorAll('details.more').forEach(d=>d.open=wide.matches);
+  setMore();wide.addEventListener('change',setMore);
+
 
   const bar=document.getElementById('bar'),seen=new Set();
   if('IntersectionObserver' in window){
@@ -1115,7 +1138,7 @@ h1:focus{outline:none}
   if(touch&&!still&&'IntersectionObserver' in window){
     document.documentElement.classList.add('rv');
     const rio=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.style.transitionDelay=Math.min(i++,4)*70+'ms';t.classList.remove('rvi');rio.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},900);});},{rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('main .card,main details').forEach(el=>{el.classList.add('rvi');rio.observe(el);});
+    document.querySelectorAll('main .card,main details:not(.more)').forEach(el=>{el.classList.add('rvi');rio.observe(el);});
   }
 
   /* ---------- Contact form: sends to DataMaster's platform (booking.datamaster.gr, Contact forms) ----------
