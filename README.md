@@ -37,7 +37,7 @@ The form posts to `contact.php` on the same server, which validates it and sends
 
 The site sets no cookies, stores nothing in the browser and loads nothing from third parties (fonts are self-hosted in `fonts/`), so no cookie banner is shown. The policy is linked from the footer and the contact form.
 
-The policy is `privacy/index.html`. It names no person, address or phone (the controller is a private individual); contact is info@menscode.gr, retention 12 months. If the client wants their name, the e-mail provider's name or another retention period in it, edit sections 1, 4 and 5. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
+The policy is `privacy/index.html`. The controller's name is still `[Ονοματεπώνυμο]` in section 1, to be agreed with the client (no address or phone: the controller is a private individual); contact is info@menscode.gr, retention 12 months. If the client wants the e-mail provider's name or another retention period in it, edit sections 1, 4 and 5. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
 
 ## SEO & metadata
 
