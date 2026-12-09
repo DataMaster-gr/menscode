@@ -31,4 +31,4 @@ The policy is the `#privacy` view in `index.html`. Fill in the placeholders high
 
 ## Still pending from the client
 
-FAQ answers and the "Η προσέγγισή μου" texts (current text is a draft), contact details, privacy policy, final photos. A booking platform integration may be added later.
+FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. A booking platform integration may be added later.
