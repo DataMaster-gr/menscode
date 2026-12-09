@@ -577,6 +577,16 @@ footer p{margin:0}
 .todo{background:rgba(220,90,70,.18);color:#f0b0a4;padding:0 6px;border-radius:6px}
 
 
+/* ---------- Phones: booking buttons stay on one line inside cards and the form ---------- */
+@media(max-width:639px){
+  .btn{padding:0 14px;gap:8px;font-size:clamp(14px,3.9vw,16px);text-wrap:balance}
+  .prog{padding:24px 18px}
+  .closer{padding:20px 18px}
+}
+@media(max-width:439px){
+  :is(.card,.closer,form) .btn svg{display:none}
+}
+
 /* ---------- Narrow phones: 360px Androids, Z Fold folded, 320px or a large "display size" setting ---------- */
 @media(max-width:379px){
   nav .wrap{gap:10px}
@@ -771,7 +781,7 @@ h1:focus{outline:none}
 <nav aria-label="Κύρια πλοήγηση"><div class="wrap">
   <a class="brand" href="#home" aria-label="MEN'S CODE, αρχική σελίδα"><img src="img/logo.jpg" alt="" width="360" height="360"><span>MEN'S CODE</span></a>
   <div class="links"><a href="#home" data-nav="home">Αρχική</a><a href="#services" data-nav="services">Υπηρεσίες</a><a href="#approach" data-nav="approach">Η προσέγγισή μου</a></div>
-  <a class="btn navcta" href="#contact">Κλείσε δωρεάν γνωριμία 20 λεπτών</a>
+  <a class="btn navcta" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
 </div></nav>
 
 <!-- =================== ΣΕΛΙΔΑ 1: ΑΡΧΙΚΗ =================== -->
@@ -786,7 +796,7 @@ h1:focus{outline:none}
     </div>
     <!-- Φωτογραφία από τα mockups του πελάτη. Αντικαταστήστε με την τελική φωτογραφία υψηλής ανάλυσης. -->
     <div class="photo"><img src="img/portrait.jpg" alt="Άνδρας 30–50 σε σκεπτική στάση, σκέφτεται τις γνωριμίες και τις σχέσεις του" width="365" height="677" fetchpriority="high"></div>
-    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20 λεπτών</a><a class="btn ghost" href="#services">Ανακάλυψε τις υπηρεσίες</a></div>
+    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a><a class="btn ghost" href="#services">Ανακάλυψε τις υπηρεσίες</a></div>
   </div></section>
 
   <!-- 02 THE MEN'S CODE DIFFERENCE -->
@@ -893,7 +903,7 @@ h1:focus{outline:none}
       <label class="full">Τηλέφωνο<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
       <label class="full">Μήνυμα<textarea id="msg" name="message" rows="4"></textarea></label>
       <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#privacy">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
-      <button class="btn full" type="submit" id="send"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20 λεπτών</button>
+      <button class="btn full" type="submit" id="send"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</button>
       <!-- Honeypot against spam bots: hidden from people, must stay empty -->
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="ok full" id="ok" role="status" aria-live="polite" hidden></div>
@@ -937,7 +947,7 @@ h1:focus{outline:none}
           <li>6 online συνεδρίες διάρκειας 45–60 λεπτών</li>
           <li>Προσωπικό πλάνο βελτίωσης</li>
         </ul>
-        <a class="btn ghost" href="#contact">Κλείσε δωρεάν γνωριμία 20 λεπτών</a>
+        <a class="btn ghost" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
       </article>
       <article class="prog card pick">
         <span class="tag">Πιο ολοκληρωμένη εμπειρία</span>
@@ -951,13 +961,13 @@ h1:focus{outline:none}
           <li>10 online συνεδρίες διάρκειας 45–60 λεπτών</li>
           <li>Προσωπικό πλάνο βελτίωσης</li>
         </ul>
-        <a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20 λεπτών</a>
+        <a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
       </article>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <div class="closer"><p>Δεν είσαι σίγουρος ποια υπηρεσία σου ταιριάζει;</p><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20 λεπτών</a></div>
+    <div class="closer"><p>Δεν είσαι σίγουρος ποια υπηρεσία σου ταιριάζει;</p><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
   </div></section>
 </main>
 
@@ -982,7 +992,7 @@ h1:focus{outline:none}
     <h2 lang="en">Let's work on your <em>next chapter.</em></h2>
     <p class="tag" lang="en">Every new beginning starts with a conversation.</p>
     <p>Ίσως θέλεις να βελτιώσεις τον τρόπο με τον οποίο γνωρίζεις νέους ανθρώπους. Ίσως σε προβληματίζει μια συγκεκριμένη επικοινωνία ή θέλεις να επιστρέψεις στο dating με διαφορετική προσέγγιση. Ίσως ακόμη και να σε προβληματίζουν κάποιες συμπεριφορές μέσα στη σχέση σου.</p><p>Όποια κι αν είναι η αφετηρία σου, το πρώτο βήμα είναι να καταλάβουμε τι χρειάζεσαι. Δεν χρειάζεται να έχεις όλες τις απαντήσεις πριν ξεκινήσουμε. Αρκεί να θέλεις να εξετάσεις τι μπορεί να λειτουργήσει καλύτερα για εσένα.</p><p>Κλείσε μια δωρεάν online συνάντηση γνωριμίας 20 λεπτών. Θα συζητήσουμε τις ανάγκες σου, θα γνωριστούμε και θα έχεις την ευκαιρία να μάθεις περισσότερα για τη φιλοσοφία και τον τρόπο που δουλεύω, πριν αποφασίσεις αν το MEN'S CODE είναι η κατάλληλη επιλογή για εσένα.</p>
-    <div class="cta" style="justify-content:center"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20 λεπτών</a></div>
+    <div class="cta" style="justify-content:center"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
   </div></section>
 </main>
 
@@ -1060,7 +1070,7 @@ h1:focus{outline:none}
 </div></footer>
 
 <!-- Sticky CTA, phones only -->
-<div class="bar" id="bar"><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20 λεπτών</a></div>
+<div class="bar" id="bar"><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
 
 <script>
 {
