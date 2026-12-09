@@ -577,6 +577,28 @@ footer p{margin:0}
 .todo{background:rgba(220,90,70,.18);color:#f0b0a4;padding:0 6px;border-radius:6px}
 
 
+/* ---------- Narrow phones: 360px Androids, Z Fold folded, 320px or a large "display size" setting ---------- */
+@media(max-width:379px){
+  nav .wrap{gap:10px}
+  .brand img{width:34px;height:34px}
+  .links{gap:12px}
+  .links a{font-size:14px}
+}
+@media(max-width:339px){
+  .brand img{width:30px;height:30px}
+  nav .wrap{gap:8px}
+  .links{gap:10px}
+  .links a{font-size:13px}
+}
+@media(max-width:309px){
+  .brand{display:none}
+  .links{margin-inline:auto}
+}
+@media(max-width:279px){
+  .links{gap:8px}
+  .links a{font-size:12px}
+}
+
 /* ---------- 640px and up: large phones in landscape, small tablets ---------- */
 @media(min-width:640px){
   .band{padding-block:72px}
