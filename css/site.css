@@ -262,7 +262,7 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 .hero h1 span{font-size:min(1em,max(26px,8.1cqi))}
 .hero .lead{color:#d8d0c3}
 .photo{grid-area:photo;position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,10,9,.35))}
 .hero .cta{grid-area:cta}
 .cta{display:grid;gap:12px;margin-top:26px}
