@@ -257,9 +257,12 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 .hero .text{grid-area:text}
 .hero h1{font-size:clamp(36px,10.4vw,72px);line-height:1.04}
 .hero h1 span{display:block}
+/* Keep each tagline line on one line: the longest line is about 12.1em wide, so cap it at the column width. */
+.hero .text{container-type:inline-size}
+.hero h1 span{font-size:min(1em,max(26px,8.1cqi))}
 .hero .lead{color:#d8d0c3}
 .photo{grid-area:photo;position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,10,9,.35))}
 .hero .cta{grid-area:cta}
 .cta{display:grid;gap:12px;margin-top:26px}
@@ -368,6 +371,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
 .prog li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
 .closer{display:grid;gap:18px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel2)}
 .closer p{font-family:"Noto Serif Display",serif;font-size:clamp(22px,5.6vw,30px);line-height:1.2}
+.ctanote{flex-basis:100%;margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.closer p.ctanote{font-family:inherit;font-size:15.5px;margin-top:8px}
 
 /* Approach page */
 .appr .wrap{display:grid;gap:28px}
