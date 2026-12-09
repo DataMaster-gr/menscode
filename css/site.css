@@ -423,7 +423,6 @@ footer p{margin:0}
 .legal b{color:var(--ink);font-weight:600}
 .legal a{color:var(--gold2)}
 .legal code{font-size:14px;background:var(--panel2);padding:1px 6px;border-radius:6px}
-.todo{background:rgba(220,90,70,.18);color:#f0b0a4;padding:0 6px;border-radius:6px}
 
 
 /* ---------- Phones: booking buttons stay on one line inside cards and the form ---------- */

@@ -11,6 +11,9 @@ desktop.ini
 .env.*
 *.key
 *.pem
+# Contact form settings (SMTP password, recipient): only config.example.php is committed
+menscode-config.php
+config.php
 
 # Tooling, if ever added
 node_modules/
