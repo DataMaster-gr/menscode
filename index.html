@@ -621,6 +621,31 @@ footer p{margin:0}
   form{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}
   .full{grid-column:1/-1}
   .closer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:26px 30px}
+  .brand span{display:inline}
+}
+
+/* ---------- 720px and up: hero in two columns (tablets in portrait, Z Fold open, phones in landscape) ----------
+   Text + buttons are centred vertically against the photo; the photo and the title shrink on short screens
+   so the booking button stays on the first screen. */
+@media(min-width:720px){
+  .hero{padding-top:0}
+  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:". photo" "text photo" "cta photo" ". photo";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,48px);row-gap:0;padding-block:clamp(24px,5svh,48px)}
+  .hero h1{font-size:min(clamp(34px,4.8vw,72px),10.5svh)}
+  .hero .lead{font-size:clamp(16.5px,1.5vw,19px)}
+  .hero .cta{margin-top:clamp(20px,3.5svh,34px)}
+  .photo{max-width:none;aspect-ratio:auto;height:clamp(260px,calc(100svh - 170px),640px);align-self:center}
+}
+
+/* ---------- Phones in landscape (short screens): the header scrolls away, slimmer booking bar, smaller hero title ---------- */
+@media(max-height:500px) and (orientation:landscape){
+  :root{--barh:58px}
+  nav{position:relative;top:auto}
+  html{scroll-padding-top:12px}
+  .bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .bar .btn{min-height:44px;max-width:420px}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:719px){
+  .hero h1{font-size:min(clamp(34px,10.4vw,72px),12svh)}
 }
 
 /* ---------- 900px and up: tablets in landscape, laptops ---------- */
@@ -638,14 +663,7 @@ footer p{margin:0}
   .btn.navcta{display:inline-flex;min-height:42px;padding:0 18px;font-size:15px}
   .btn.navcta{white-space:nowrap}
   .brand span{display:none}
-  .hero .kicker::after{display:block}
   .bar{display:none}
-  .hero{padding-top:0}
-  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"text photo" "cta photo";grid-template-rows:1fr 1fr;column-gap:48px;row-gap:0;align-items:start;min-height:min(88svh,760px);padding-block:40px;align-content:center}
-  .hero .text{align-self:end}
-  .hero .lead{font-size:19px}
-  .hero .cta{margin-top:34px;align-self:start}
-  .photo{max-width:none;aspect-ratio:auto;height:min(76svh,640px);align-self:center}
   .diff .wrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,5vw,64px);align-items:center}
   .diff .pic{aspect-ratio:1/2;max-height:620px}
   .vals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:34px 0}
@@ -679,9 +697,10 @@ footer p{margin:0}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 }
 
-/* ---------- 1100px and up ---------- */
-@media(min-width:1100px){
+/* ---------- 1000px and up: the name beside the logo fits again next to the header button ---------- */
+@media(min-width:1000px){
   .brand span{display:inline}
+  .hero .kicker::after{display:block}
 }
 
 /* ---------- 1240px and up: the 5 value cards fit in one row (below this they go 3 + 2) ---------- */
