@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0b0a09">
 <meta name="format-detection" content="telephone=no">
 <!--
-  SITE URL: the domain is not final. Every absolute URL below (and in robots.txt and sitemap.xml)
-  uses https://menscode.gr. If the site goes live on another domain, find & replace
-  "https://menscode.gr" in these three files.
+  SITE URL: the domain is not final. Every absolute URL below (in all four pages, robots.txt and
+  sitemap.xml) uses https://menscode.gr. If the site goes live on another domain, find & replace
+  "https://menscode.gr" in those files.
 -->
 <link rel="canonical" href="https://menscode.gr/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -31,6 +31,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Λογότυπο MEN'S CODE, Dating &amp; Relationship Coaching">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Old links to the former one-file views (#services, #approach, #privacy) go to the new pages -->
+<script>{const p={services:'services/',approach:'approach/',privacy:'privacy/'}[location.hash.slice(1)];if(p)location.replace(p);}</script>
 <!-- Structured data for search engines. No personal details of the coach on purpose.
      If prices change, update them here too. -->
 <script type="application/ld+json">
@@ -159,623 +161,10 @@
 }
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>
-/* Self-hosted fonts (Greek + Latin subsets): no requests to Google Fonts */
-/* greek */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/inter-greek-0.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/inter-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/inter-greek-0.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/inter-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/inter-greek-0.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/inter-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/inter-greek-0.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/inter-latin-ext-1.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/inter-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-greek-3.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-ext-4.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-5.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-greek-6.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-ext-7.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-8.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* greek */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-greek-6.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-ext-7.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Noto Serif Display';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(fonts/noto-serif-display-latin-8.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* VOICE premium, mature, minimal (client brief): black/charcoal, off-white, champagne gold
-   IDEA the client's own black-and-gold brand, like a private members' card: dark, quiet, fine gold rules
-   PICTURE the portrait photo from the client's mockups beside the hero message
-   COLOUR near-black ground, charcoal panels, off-white ink, champagne gold accent
-   TYPE Noto Serif Display (Greek) for titles + Inter for text
-   LAYOUT mobile-first: base styles are the phone layout; min-width queries add columns at 640px, 900px and 1100px */
-
-/* ---------- Base (phone) ---------- */
-:root{color-scheme:dark;--bg:#0b0a09;--panel:#151311;--panel2:#1c1916;--ink:#f4efe6;--soft:#b9b0a3;--gold:#c9a96a;--gold2:#e8cf98;--line:rgba(201,169,106,.28);--ease:cubic-bezier(.2,.7,.2,1);--gut:max(5vw,18px);--barh:76px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
-h1,h2,h3,p,b,li,dd,summary,.btn{overflow-wrap:break-word}
-h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(30px,7.6vw,48px)}
-h3{font-size:21px}
-p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%}
-.gold{color:var(--gold)}
-.nw{white-space:nowrap}
-.band{padding-block:52px;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
-.alt{background:var(--panel)}
-.wrap{max-width:1200px;margin:0 auto}
-.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13px;letter-spacing:.12em;margin-bottom:12px}
-.kicker::after{content:"";height:1px;width:40px;background:var(--gold);opacity:.6;flex:none}
-.lead{color:var(--soft);font-size:16.5px;max-width:40em;margin-top:14px}
-
-/* Buttons: full width and large on phones */
-.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130c;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;text-align:center;line-height:1.25;transition:transform .2s var(--ease),filter .2s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.98)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
-.btn svg{width:18px;height:18px;flex:none}
-svg.i{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
-/* Header: logo + 3 links in one row; the CTA lives in the bottom bar on phones */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,10,9,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
-nav .wrap{display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;flex:none}
-.brand img{width:40px;height:40px;border-radius:50%}
-.brand span{display:none;font-family:"Noto Serif Display",serif;font-size:21px;letter-spacing:.06em;color:var(--gold2)}
-.links{display:flex;gap:16px}
-.links a{text-decoration:none;color:var(--soft);font-size:14.5px;padding-block:12px;border-bottom:1px solid transparent;white-space:nowrap}
-.links a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
-.btn.navcta{display:none}
-.hero .kicker::after{display:none}
-
-/* Sticky bottom CTA bar (phones only, hidden near the contact form) */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px max(var(--gut),env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,10,9,0),rgba(11,10,9,.92) 30%);transition:transform .35s var(--ease),opacity .35s}
-.bar.off{transform:translateY(110%);opacity:0;pointer-events:none}
-.bar .btn{white-space:nowrap;font-size:clamp(14px,4vw,16px);padding:0 16px;display:flex;width:100%;max-width:560px;margin:0 auto;box-shadow:0 10px 30px -10px rgba(201,169,106,.55)}
-
-/* Hero: title, photo, buttons */
-.hero{padding-top:28px}
-.hero .wrap{display:grid;gap:22px;grid-template-areas:"text" "photo" "cta"}
-.hero .text{grid-area:text}
-.hero h1{font-size:clamp(36px,10.4vw,72px);line-height:1.04}
-.hero h1 span{display:block}
-.hero .lead{color:#d8d0c3}
-.photo{grid-area:photo;position:relative;width:100%;max-width:440px;justify-self:center;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(11,10,9,.35))}
-.hero .cta{grid-area:cta}
-.cta{display:grid;gap:12px;margin-top:26px}
-.hero .cta{margin-top:0}
-
-/* Cards + premium hover (hover only on devices that can hover) */
-.card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .45s var(--ease),border-color .45s,box-shadow .45s,background .45s}
-.alt .card{background:var(--bg)}
-.card svg.i{transition:transform .45s var(--ease),stroke .45s,filter .45s}
-.card .price{transition:transform .45s var(--ease),box-shadow .45s}
-
-/* The difference */
-.diff .wrap{display:grid;gap:28px}
-.diff .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
-.diff .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.vals{display:grid;gap:10px;margin:28px 0}
-.vals .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:16px 18px}
-.vals .card svg{grid-row:span 2}
-.vals b{display:block;font-size:14px;letter-spacing:.04em;line-height:1.3}
-.vals p{font-size:14.5px;color:var(--soft);line-height:1.45}
-
-/* What we work on */
-.areas{display:grid;gap:12px;margin-top:28px}
-.areas .card{display:flex;flex-direction:column;gap:10px}
-.areas p{color:var(--soft)}
-
-/* Who is it for */
-.who .wrap{display:grid;gap:26px}
-.list{display:grid;gap:10px}
-.list .card{display:flex;gap:16px;align-items:center;padding:16px 18px}
-.list .card p{font-size:16px}
-.list b{color:var(--gold2);font-weight:600}
-
-/* Services summary */
-.two{display:grid;gap:14px;margin-top:28px}
-.two .card{padding:24px;display:flex;flex-direction:column;gap:12px}
-.two h3{font-size:26px}
-.two p{color:var(--soft);font-size:16.5px}
-.center{margin-top:28px}
-
-/* How it works: vertical timeline on phones */
-.steps{display:grid;gap:12px;margin-top:28px;position:relative}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;position:relative}
-.step .n{grid-row:span 2;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:"Noto Serif Display",serif;font-size:19px;background:var(--bg)}
-.step h3{font-size:20px;margin-bottom:4px;align-self:center}
-.step p{color:var(--soft)}
-.step .pill{display:inline-block;background:var(--gold);color:#17130c;font-family:Inter,sans-serif;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
-
-/* FAQ */
-.faq .wrap{display:grid;gap:24px}
-details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--panel2)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;min-height:56px;font-weight:500;font-size:16px;-webkit-tap-highlight-color:transparent}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1;flex:none}
-details[open] summary::after{content:"–"}
-details .ans{padding:0 18px 18px;color:var(--soft)}
-.ans p+p,.ans h4+p{margin-top:10px}
-.ans h4{margin:18px 0 0;color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.35}
-.ans strong{color:var(--ink);font-weight:600}
-.ans a{color:var(--gold2)}
-.ans .more{margin-top:16px}
-.draft{font-size:13px;color:var(--soft);opacity:.85;margin-top:14px}
-
-/* Contact */
-.contact .wrap{display:grid;gap:28px}
-.contact h2 em{font-style:italic;color:var(--gold2)}
-.perks{display:grid;gap:14px;margin-top:24px}
-.perks div{display:flex;gap:14px;align-items:center;font-size:16px}
-form{display:grid;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px}
-label{font-size:14px;color:var(--soft);display:grid;gap:6px}
-input,textarea{font:16px Inter,sans-serif;padding:14px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
-input:focus,textarea:focus{outline:none;border-color:var(--gold2)}
-.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
-.consent input{width:22px;height:22px;min-height:0;padding:0;flex:none;margin-top:1px;accent-color:var(--gold)}
-.consent a{color:var(--gold2)}
-.ok{background:rgba(201,169,106,.14);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}
-.ok.err{background:rgba(220,90,70,.12);border-color:rgba(220,90,70,.45)}
-.btn[disabled]{opacity:.65;cursor:progress}
-
-/* Services page */
-.pagehead{padding-bottom:0}
-.pagehead + .band{padding-top:clamp(36px,5vw,56px)}
-.pagehead h1{font-size:clamp(36px,9.6vw,64px)}
-.offers{display:grid;gap:14px;margin-top:28px}
-.offer{display:flex;flex-direction:column;gap:12px}
-.offer .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.offer h3{font-size:21px;letter-spacing:.02em}
-.price{font-family:"Noto Serif Display",serif;font-size:28px;color:#17130c;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:12px;padding:2px 12px;white-space:nowrap;flex:none}
-.offer dl{margin:0;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
-/* Offer details: a "Τι περιλαμβάνει" toggle on phones, always open from 640px (set by the script) */
-.offer details.more{margin:auto 0 0;border:0;border-radius:0;background:none}
-.offer details.more summary{min-height:44px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--gold2)}
-.offer details.more[open] summary{display:none}
-.offer dt{font-size:13px;color:var(--gold);font-weight:600}
-.offer dd{margin:2px 0 0;color:var(--soft);font-size:15px}
-.progs{display:grid;gap:26px;margin-top:34px}
-.prog{padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
-.prog.pick{border-color:var(--gold)}
-.prog .tag{position:absolute;top:-13px;left:24px;background:var(--gold);color:#17130c;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
-.prog .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.prog small{display:block;color:var(--gold);font-size:13px;letter-spacing:.1em}
-.prog h3{font-size:28px}
-.prog ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.prog .btn{margin-top:auto}
-.prog li{display:flex;gap:12px;color:var(--soft)}
-.prog li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
-.closer{display:grid;gap:18px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel2)}
-.closer p{font-family:"Noto Serif Display",serif;font-size:clamp(22px,5.6vw,30px);line-height:1.2}
-
-/* Approach page */
-.appr .wrap{display:grid;gap:28px}
-.appr .pic{border-radius:16px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:420px;border:1px solid var(--line)}
-.appr .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.chap{padding-block:24px;border-bottom:1px solid var(--line)}
-.chap:first-child{padding-top:0}
-.chap h2{font-size:clamp(26px,6.4vw,36px);margin-bottom:10px}
-.chap p{color:var(--soft);font-size:16.5px;margin-top:10px}
-.chap blockquote{margin:14px 0 0;padding-left:16px;border-left:2px solid var(--gold);font-family:"Noto Serif Display",serif;font-style:italic;font-size:21px;line-height:1.35;color:var(--gold2)}
-.tag{font-family:"Noto Serif Display",Georgia,serif;font-style:italic;color:var(--gold2);font-size:19px;line-height:1.35}
-.chap .tag{margin-top:0;color:var(--gold2);font-size:19px}
-.chap h3{font-size:22px;margin-top:28px;color:var(--ink)}
-.chap a{color:var(--gold2)}
-.motto{margin-top:28px;padding:20px 20px 20px 18px;border-left:2px solid var(--gold);background:var(--panel2);border-radius:0 12px 12px 0}
-.chap .motto .m{margin:0;font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(22px,5.6vw,28px);letter-spacing:.04em;color:var(--gold2);line-height:1.2}
-.wsteps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
-.wsteps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
-.wsteps .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:"Noto Serif Display",serif;font-size:17px}
-.wsteps h3{margin:2px 0 0;font-family:Inter,system-ui,sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.1em;color:var(--gold2)}
-.chap .wsteps p{margin-top:6px;font-size:15.5px}
-.final .tag{margin-top:12px}
-.final p:not(.tag){color:var(--soft);font-size:16.5px;max-width:40em;margin:14px auto 0}
-.final .cta{margin-top:26px}
-.final{text-align:center}
-.final h2{font-size:clamp(32px,8.4vw,60px)}
-.final h2 em{color:var(--gold2)}
-
-/* Footer */
-footer{border-top:1px solid var(--line);padding-block:36px;color:var(--soft);font-size:14px;text-align:center}
-footer .wrap{display:grid;justify-items:center;gap:18px}
-footer img{width:64px;height:64px;border-radius:50%}
-footer .links{flex-wrap:wrap;justify-content:center;gap:4px 18px}
-footer .links a{font-size:14px;padding-block:12px}
-footer p{margin:0}
-.fmeta{display:grid;gap:6px}
-.credit{font-size:13px;opacity:.85}
-@media(min-width:900px){.fmeta{text-align:right}}
-.credit a{color:var(--gold2);text-decoration:none}
-.credit a:hover{text-decoration:underline}
-
-/* Privacy page */
-.legal .wrap{max-width:760px}
-.legal h2{font-size:clamp(24px,5.6vw,30px);margin:36px 0 12px}
-.legal p,.legal li{color:var(--soft);font-size:16px}
-.legal p{margin-top:12px}
-.legal ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
-.legal b{color:var(--ink);font-weight:600}
-.legal a{color:var(--gold2)}
-.legal code{font-size:14px;background:var(--panel2);padding:1px 6px;border-radius:6px}
-.todo{background:rgba(220,90,70,.18);color:#f0b0a4;padding:0 6px;border-radius:6px}
-
-
-/* ---------- Phones: booking buttons stay on one line inside cards and the form ---------- */
-@media(max-width:639px){
-  .btn{padding:0 14px;gap:8px;font-size:clamp(14px,3.9vw,16px);text-wrap:balance}
-  .prog{padding:24px 18px}
-  .closer{padding:20px 18px}
-}
-@media(max-width:439px){
-  :is(.card,.closer,form) .btn svg{display:none}
-}
-
-/* ---------- Narrow phones: 360px Androids, Z Fold folded, 320px or a large "display size" setting ---------- */
-@media(max-width:379px){
-  nav .wrap{gap:10px}
-  .brand img{width:34px;height:34px}
-  .links{gap:12px}
-  .links a{font-size:14px}
-}
-@media(max-width:339px){
-  .brand img{width:30px;height:30px}
-  nav .wrap{gap:8px}
-  .links{gap:10px}
-  .links a{font-size:13px}
-}
-@media(max-width:359px){
-  .bar .btn{padding:0 12px;font-size:14px}
-  .bar .btn svg{display:none}
-}
-@media(max-width:299px){
-  .bar .btn{white-space:normal}
-}
-@media(max-width:309px){
-  .brand{display:none}
-  .links{margin-inline:auto}
-}
-@media(max-width:279px){
-  .links{gap:8px}
-  .links a{font-size:12px}
-}
-
-/* ---------- 640px and up: large phones in landscape, small tablets ---------- */
-@media(min-width:640px){
-  .band{padding-block:72px}
-  .btn{display:inline-flex;width:auto}
-  .cta{display:flex;flex-wrap:wrap;gap:14px}
-  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vals .card:last-child{grid-column:1/-1}
-  .areas,.steps,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{gap:16px}
-  .step{grid-template-columns:minmax(0,1fr);row-gap:10px}
-  .step .n{grid-row:auto}
-  .card{padding:22px}
-  form{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}
-  .full{grid-column:1/-1}
-  .closer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:26px 30px}
-  .brand span{display:inline}
-}
-
-/* ---------- 720px and up: hero in two columns (tablets in portrait, Z Fold open, phones in landscape) ----------
-   Text + buttons are centred vertically against the photo; the photo and the title shrink on short screens
-   so the booking button stays on the first screen. */
-@media(min-width:720px){
-  .hero{padding-top:0}
-  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:". photo" "text photo" "cta photo" ". photo";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,48px);row-gap:0;padding-block:clamp(24px,5svh,48px)}
-  .hero h1{font-size:min(clamp(34px,4.8vw,72px),10.5svh)}
-  .hero .lead{font-size:clamp(16.5px,1.5vw,19px)}
-  .hero .cta{margin-top:clamp(20px,3.5svh,34px)}
-  .photo{max-width:none;aspect-ratio:auto;height:clamp(260px,calc(100svh - 170px),640px);align-self:center}
-}
-
-/* ---------- Phones in landscape (short screens): the header scrolls away, slimmer booking bar, smaller hero title ---------- */
-@media(max-height:500px) and (orientation:landscape){
-  :root{--barh:58px}
-  nav{position:relative;top:auto}
-  html{scroll-padding-top:12px}
-  .bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
-  .bar .btn{min-height:44px;max-width:420px}
-}
-@media(max-height:500px) and (orientation:landscape) and (max-width:719px){
-  .hero h1{font-size:min(clamp(34px,10.4vw,72px),12svh)}
-}
-
-/* ---------- 900px and up: tablets in landscape, laptops ---------- */
-@media(min-width:900px){
-  :root{--barh:0px}
-  .band{padding-block:clamp(80px,7vw,100px)}
-  h3{font-size:22px}
-  nav{padding-block:10px}
-  nav .wrap{gap:28px}
-  .brand img{width:46px;height:46px}
-  .brand span{display:inline}
-  .links{gap:24px}
-  .links a{font-size:15px;padding-block:6px}
-  .links a:hover{color:var(--ink);border-color:var(--gold)}
-  .btn.navcta{display:inline-flex;min-height:42px;padding:0 18px;font-size:15px}
-  .btn.navcta{white-space:nowrap}
-  .brand span{display:none}
-  .bar{display:none}
-  .diff .wrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,5vw,64px);align-items:center}
-  .diff .pic{aspect-ratio:1/2;max-height:620px}
-  .vals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:34px 0}
-  .vals .card{display:block;text-align:center;padding:20px 16px}
-  .vals .card,.vals .card:last-child{grid-column:span 2}
-  .vals .card:nth-child(4){grid-column:2/span 2}
-  .vals .card svg{margin:0 auto 12px;display:block}
-  .vals b{margin-bottom:8px}
-  .vals p{font-size:14px}
-  .areas,.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-  .who .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,64px);align-items:start}
-  .list .card{padding:18px 22px}
-  .list .card p{font-size:17px}
-  .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-  .two .card{padding:32px}
-  .two h3{font-size:28px}
-  .center{text-align:center;margin-top:36px}
-  .faq .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,64px)}
-  summary{padding:18px 22px;font-size:17px}
-  details .ans{padding:0 22px 20px}
-  .contact .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start}
-  .offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-  .progs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-  .prog{padding:32px}
-  .prog .tag{left:32px}
-  .prog h3{font-size:30px}
-  .appr .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,64px);align-items:start}
-  .appr .pic{position:sticky;top:100px;aspect-ratio:3/5;max-width:none}
-  .chap{padding-block:28px}
-  footer{text-align:left}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-}
-
-/* ---------- 1000px and up: the name beside the logo fits again next to the header button ---------- */
-@media(min-width:1000px){
-  .brand span{display:inline}
-  .hero .kicker::after{display:block}
-}
-
-/* ---------- 1240px and up: the 5 value cards fit in one row (below this they go 3 + 2) ---------- */
-@media(min-width:1240px){
-  .vals{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .vals .card,.vals .card:nth-child(4),.vals .card:last-child{grid-column:auto}
-}
-
-/* ---------- 1800px and up: big monitors (1920, 2560, ultrawide): wider page, slightly larger text ---------- */
-@media(min-width:1800px){
-  .wrap{max-width:1360px}
-  .legal .wrap{max-width:820px}
-  body{font-size:17px}
-  .lead,.chap p,.final p:not(.tag){font-size:18px}
-  .hero .lead{font-size:20.5px}
-  .hero h1{font-size:min(84px,10.5svh)}
-  .photo{height:clamp(260px,calc(100svh - 170px),720px)}
-  h2{font-size:52px}
-}
-
-/* ---------- Hover motion, only where a real pointer exists ---------- */
-
-@media(hover:hover) and (pointer:fine){
-  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .ghost:hover{background:rgba(201,169,106,.12)}
-  .card:hover,.card:focus-within{transform:translateY(-6px);border-color:rgba(232,207,152,.7);background:linear-gradient(180deg,#221d17,var(--panel2) 60%);box-shadow:0 18px 40px -22px rgba(201,169,106,.45),inset 0 1px 0 rgba(232,207,152,.25)}
-  .alt .card:hover,.alt .card:focus-within{background:linear-gradient(180deg,#1d1914,var(--bg) 60%)}
-  .card:hover svg.i{transform:translateY(-3px) rotate(-6deg) scale(1.12);stroke:var(--gold2);filter:drop-shadow(0 4px 8px rgba(201,169,106,.45))}
-  .card:hover .price,.card:focus-within .price{transform:scale(1.05);box-shadow:0 6px 18px -6px rgba(201,169,106,.6)}
-  .list .card:hover,.list .card:focus-within{transform:translateX(6px)}
-  details{transition:border-color .3s}
-  details:hover{border-color:rgba(232,207,152,.6)}
-}
-
-/* Touch devices (no hover): tap feedback + scroll reveal instead of hover */
-@media(hover:none),(pointer:coarse){
-  .card,details,summary{-webkit-tap-highlight-color:transparent}
-  .card:active{border-color:rgba(232,207,152,.7);background:linear-gradient(180deg,#221d17,var(--panel2) 60%);box-shadow:0 12px 30px -20px rgba(201,169,106,.5);transition-duration:.12s}
-  details:active{border-color:rgba(232,207,152,.6)}
-  .btn:active{filter:brightness(1.1)}
-}
-@media(hover:none) and (prefers-reduced-motion:no-preference),(pointer:coarse) and (prefers-reduced-motion:no-preference){
-  .card:active{transform:scale(.98)}
-  .btn:active{transform:scale(.97)}
-  html.rv .card,html.rv details{transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .25s,background .25s,box-shadow .25s}
-  html.rv .rvi{opacity:0;transform:translateY(18px)}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn,.card,.card svg.i,.card .price,.bar{transition:none}
-  .card:hover,.card:focus-within,.list .card:hover{transform:none!important}
-}
-.skip{position:absolute;left:12px;top:-200px;z-index:50;background:var(--gold);color:#0b0a09;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
-.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
-h1:focus{outline:none}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#main-home">Μετάβαση στο περιεχόμενο</a>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
 
 <!-- Icons, defined once and reused with <use href="#i-..."> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -797,13 +186,12 @@ h1:focus{outline:none}
 </svg>
 
 <nav aria-label="Κύρια πλοήγηση"><div class="wrap">
-  <a class="brand" href="#home" aria-label="MEN'S CODE, αρχική σελίδα"><img src="img/logo.jpg" alt="" width="360" height="360"><span>MEN'S CODE</span></a>
-  <div class="links"><a href="#home" data-nav="home">Αρχική</a><a href="#services" data-nav="services">Υπηρεσίες</a><a href="#approach" data-nav="approach">Η προσέγγισή μου</a></div>
+  <a class="brand" href="./" aria-label="MEN'S CODE, αρχική σελίδα"><img src="img/logo.jpg" alt="" width="360" height="360"><span>MEN'S CODE</span></a>
+  <div class="links"><a href="./" aria-current="page">Αρχική</a><a href="services/">Υπηρεσίες</a><a href="approach/">Η προσέγγισή μου</a></div>
   <a class="btn navcta" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
 </div></nav>
 
-<!-- =================== ΣΕΛΙΔΑ 1: ΑΡΧΙΚΗ =================== -->
-<main data-view="home" id="main-home">
+<main id="main">
 
   <!-- 01 HERO -->
   <section class="hero band"><div class="wrap">
@@ -814,7 +202,7 @@ h1:focus{outline:none}
     </div>
     <!-- Φωτογραφία από τα mockups του πελάτη. Αντικαταστήστε με την τελική φωτογραφία υψηλής ανάλυσης. -->
     <div class="photo"><img src="img/portrait.jpg" alt="Άνδρας 30–50 σε σκεπτική στάση, σκέφτεται τις γνωριμίες και τις σχέσεις του" width="365" height="677" fetchpriority="high"></div>
-    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a><a class="btn ghost" href="#services">Ανακάλυψε τις υπηρεσίες</a></div>
+    <div class="cta"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a><a class="btn ghost" href="services/">Ανακάλυψε τις υπηρεσίες</a></div>
   </div></section>
 
   <!-- 02 THE MEN'S CODE DIFFERENCE -->
@@ -831,7 +219,7 @@ h1:focus{outline:none}
         <div class="card"><svg class="i" aria-hidden="true"><use href="#i-train"/></svg><b lang="en">PRACTICAL TRAINING</b><p>Πρακτική εξάσκηση και προσομοιώσεις.</p></div>
         <div class="card"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><b lang="en">DISCRETION &amp; TRUST</b><p>Διακριτικότητα και σεβασμός στην ιδιωτικότητα.</p></div>
       </div>
-      <a class="btn" href="#approach">Γνώρισε την προσέγγισή μου <svg aria-hidden="true"><use href="#i-arrow" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>
+      <a class="btn" href="approach/">Γνώρισε την προσέγγισή μου <svg aria-hidden="true"><use href="#i-arrow" stroke="currentColor" fill="none" stroke-width="2"/></svg></a>
     </div>
   </div></section>
 
@@ -871,7 +259,7 @@ h1:focus{outline:none}
       <div class="card"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><h3 lang="en">One-off Services</h3><p>Στοχευμένες υπηρεσίες για <span class="gold">συγκεκριμένες ανάγκες ή περιστάσεις</span>.</p></div>
       <div class="card"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><h3 lang="en">Coaching Programs</h3><p>Προσωπική καθοδήγηση με <span class="gold">διάρκεια, στόχους και συγκεκριμένο πλάνο</span>.</p></div>
     </div>
-    <div class="center"><a class="btn" href="#services">Δες όλες τις υπηρεσίες <svg aria-hidden="true"><use href="#i-arrow" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
+    <div class="center"><a class="btn" href="services/">Δες όλες τις υπηρεσίες <svg aria-hidden="true"><use href="#i-arrow" stroke="currentColor" fill="none" stroke-width="2"/></svg></a></div>
   </div></section>
 
   <!-- 06 HOW IT WORKS -->
@@ -895,10 +283,10 @@ h1:focus{outline:none}
     <div>
       <details><summary>Πώς πραγματοποιούνται οι συναντήσεις;</summary><div class="ans"><p>Οι συναντήσεις πραγματοποιούνται κατά κύριο λόγο online, μέσω της πλατφόρμας Google Meet.</p><p>Πριν από κάθε συνάντηση, θα λαμβάνεις έναν σύνδεσμο συμμετοχής (link), μέσω του οποίου θα μπορείς να συνδεθείς εύκολα και γρήγορα, χωρίς να απαιτείται εγκατάσταση κάποιας επιπλέον εφαρμογής. Η σύνδεση μπορεί να πραγματοποιηθεί απευθείας μέσω του browser σου, από υπολογιστή, tablet ή κινητό.</p><p>Για όσους διαμένουν στην Αθήνα, υπάρχει επίσης η δυνατότητα δια ζώσης συναντήσεων στο πλαίσιο των Coaching Programs. Ανάλογα με το πρόγραμμα που θα επιλέξεις, μπορεί να πραγματοποιηθεί μία ή και δύο συναντήσεις από κοντά. Μάλιστα, θεωρούμε ότι η προσωπική επαφή μπορεί να συμβάλει ουσιαστικά στη συνεργασία και την ενθαρρύνουμε όπου είναι εφικτό.</p><p>Οι μεμονωμένες υπηρεσίες (One-off Services) πραγματοποιούνται online. Εξαίρεση μπορεί να εξεταστεί στην περίπτωση επιλογής δύο ή περισσότερων υπηρεσιών, κατόπιν συνεννόησης.</p></div></details>
       <details><summary>Τι περιλαμβάνει η δωρεάν γνωριμία των 20 λεπτών;</summary><div class="ans"><p>Η δωρεάν online συνάντηση γνωριμίας είναι το πρώτο μας βήμα για να γνωριστούμε καλύτερα.</p><p>Αρχικά, θέλουμε να μάθουμε λίγα πράγματα για εσένα, την προσωπική σου κατάσταση και όσα σε απασχολούν σχετικά με το φλερτ, το dating και τις σχέσεις. Να συζητήσουμε τις ανάγκες, τις προτεραιότητες και τους στόχους σου.</p><p>Όμως, η γνωριμία είναι αμφίδρομη. Είναι και η δική σου ευκαιρία να γνωρίσεις καλύτερα τον άνθρωπο πίσω από το MEN'S CODE, να καταλάβεις τη φιλοσοφία, τον τρόπο σκέψης και την προσέγγισή μου. Θέλουμε να έχεις μια ξεκάθαρη εικόνα για το ποιοι είμαστε και πώς μπορούμε να συνεργαστούμε, πριν αποφασίσεις αν αυτό είναι κάτι που σου ταιριάζει.</p><p>Στη συνέχεια, θα έχεις την ευκαιρία να εκφράσεις οποιαδήποτε απορία έχεις σχετικά με τις υπηρεσίες και τα Coaching Programs μας. Εφόσον διαπιστώσουμε ότι μπορούμε να σε βοηθήσουμε, θα σου προτείνουμε την προσέγγιση που θεωρούμε καταλληλότερη για την περίπτωσή σου.</p><p><strong>Σημαντικό:</strong> Η δωρεάν συνάντηση γνωριμίας δεν περιλαμβάνει ανάλυση συγκεκριμένων σχέσεων, ραντεβού, συνομιλιών ή συμπεριφορών. Αυτά αποτελούν αντικείμενο των αντίστοιχων εξειδικευμένων υπηρεσιών μας.</p><p>Η συνάντηση είναι εντελώς δωρεάν και δεν δημιουργεί καμία υποχρέωση συνεργασίας. Στόχος μας είναι να γνωριστούμε, να συζητήσουμε και να διαπιστώσουμε αν υπάρχει η κατάλληλη βάση για να προχωρήσουμε μαζί.</p></div></details>
-      <details><summary>Τι σας διαφοροποιεί από άλλους dating coaches και γιατί να σας εμπιστευτώ;</summary><div class="ans"><p>Το MEN'S CODE βασίζεται σε μια διαφορετική φιλοσοφία: <strong>λιγότερη προβολή, περισσότερη ουσία.</strong></p><p>Δεν πιστεύουμε στις έτοιμες συνταγές, στις γενικόλογες συμβουλές και στις εύκολες ατάκες που υπόσχονται αποτελέσματα. Πιστεύουμε ότι κάθε άνθρωπος, κάθε γνωριμία και κάθε επικοινωνία είναι διαφορετική και απαιτεί εξατομικευμένη προσέγγιση.</p><h4>Χωρίς ταμπέλες. Χωρίς έτοιμους ρόλους.</h4><p>Στόχος δεν είναι να γίνεις κάποιος άλλος. Είναι να γίνεις η καλύτερη εκδοχή του εαυτού σου, χωρίς να πάψεις να είσαι ο εαυτός σου.</p><h4>Βιωματική εμπειρία, όχι απλώς θεωρία</h4><p>Η ενασχόλησή μου με το σύγχρονο online dating δεν περιορίζεται στη θεωρία ή στην παρακολούθηση των εξελίξεων μέσα από μια οθόνη.</p><h4>Προσωπική επαφή, όχι προσωπική προβολή</h4><p>Αναλαμβάνω προσωπικά κάθε περίπτωση, από την πρώτη συζήτηση μέχρι την ολοκλήρωση του προγράμματός σου.</p><h4>Λίγες συνεργασίες. Περισσότερος χρόνος για τον καθένα.</h4><p>Αναλαμβάνω <strong>έως πέντε ενεργές συνεργασίες κάθε φορά στα μηνιαία και δίμηνα Coaching Programs.</strong></p><h4>Ειλικρίνεια πάνω από υποσχέσεις</h4><p>Δεν υποσχόμαστε μαγικές λύσεις ούτε εγγυόμαστε συγκεκριμένα αποτελέσματα.</p><p class="more"><a href="#approach">Διάβασε περισσότερα για τη φιλοσοφία μου</a></p></div></details>
+      <details><summary>Τι σας διαφοροποιεί από άλλους dating coaches και γιατί να σας εμπιστευτώ;</summary><div class="ans"><p>Το MEN'S CODE βασίζεται σε μια διαφορετική φιλοσοφία: <strong>λιγότερη προβολή, περισσότερη ουσία.</strong></p><p>Δεν πιστεύουμε στις έτοιμες συνταγές, στις γενικόλογες συμβουλές και στις εύκολες ατάκες που υπόσχονται αποτελέσματα. Πιστεύουμε ότι κάθε άνθρωπος, κάθε γνωριμία και κάθε επικοινωνία είναι διαφορετική και απαιτεί εξατομικευμένη προσέγγιση.</p><h4>Χωρίς ταμπέλες. Χωρίς έτοιμους ρόλους.</h4><p>Στόχος δεν είναι να γίνεις κάποιος άλλος. Είναι να γίνεις η καλύτερη εκδοχή του εαυτού σου, χωρίς να πάψεις να είσαι ο εαυτός σου.</p><h4>Βιωματική εμπειρία, όχι απλώς θεωρία</h4><p>Η ενασχόλησή μου με το σύγχρονο online dating δεν περιορίζεται στη θεωρία ή στην παρακολούθηση των εξελίξεων μέσα από μια οθόνη.</p><h4>Προσωπική επαφή, όχι προσωπική προβολή</h4><p>Αναλαμβάνω προσωπικά κάθε περίπτωση, από την πρώτη συζήτηση μέχρι την ολοκλήρωση του προγράμματός σου.</p><h4>Λίγες συνεργασίες. Περισσότερος χρόνος για τον καθένα.</h4><p>Αναλαμβάνω <strong>έως πέντε ενεργές συνεργασίες κάθε φορά στα μηνιαία και δίμηνα Coaching Programs.</strong></p><h4>Ειλικρίνεια πάνω από υποσχέσεις</h4><p>Δεν υποσχόμαστε μαγικές λύσεις ούτε εγγυόμαστε συγκεκριμένα αποτελέσματα.</p><p class="more"><a href="approach/">Διάβασε περισσότερα για τη φιλοσοφία μου</a></p></div></details>
       <details><summary>Είναι το MEN'S CODE υπηρεσία ψυχολογικής υποστήριξης ή ψυχοθεραπείας;</summary><div class="ans"><p>Όχι. Το MEN'S CODE δεν αποτελεί υπηρεσία ψυχολογικής υποστήριξης, ψυχοθεραπείας ή ψυχολογικής συμβουλευτικής και δεν υποκαθιστά σε καμία περίπτωση τις αντίστοιχες υπηρεσίες επαγγελματιών ψυχικής υγείας.</p><p>Η δραστηριότητά μας επικεντρώνεται στην κατανόηση και ανάλυση συμπεριφορών στο πλαίσιο των ανθρώπινων σχέσεων, του φλερτ και του dating, με ιδιαίτερη έμφαση στο σύγχρονο online dating. Εξετάζουμε τρόπους επικοινωνίας, μοτίβα συμπεριφοράς, προσεγγίσεις, συνομιλίες και πραγματικές καταστάσεις, με στόχο την καλύτερη κατανόηση των αλληλεπιδράσεων και τη βελτίωση των επικοινωνιακών δεξιοτήτων.</p><p>Το online dating έχει αλλάξει ριζικά τον τρόπο με τον οποίο γνωρίζονται και επικοινωνούν οι άνθρωποι και αποτελεί πλέον ένα σημαντικό κομμάτι της σύγχρονης πραγματικότητας, με ακόμη μεγαλύτερη παρουσία στο μέλλον. Γι' αυτό και αποτελεί βασικό πεδίο ενασχόλησης του MEN'S CODE.</p><p>Η προσέγγισή μας είναι πρακτική και βιωματική. Στόχος μας είναι να προσφέρουμε παρατηρήσεις, εξατομικευμένο feedback και πρακτική καθοδήγηση γύρω από τις γνωριμίες και την επικοινωνία, χωρίς ψυχολογικές διαγνώσεις ή θεραπευτικές παρεμβάσεις.</p></div></details>
-      <details><summary>Πώς διασφαλίζεται η εμπιστευτικότητα;</summary><div class="ans"><p>Η εμπιστευτικότητα και ο σεβασμός στην ιδιωτικότητά σου αποτελούν βασικές αρχές του MEN'S CODE.</p><p>Όλες οι συναντήσεις, είτε πραγματοποιούνται online είτε δια ζώσης, είναι αυστηρά προσωπικές και one-to-one. Η συνεργασία μας βασίζεται στις δικές σου ανάγκες, εμπειρίες και προτεραιότητες. Μπορείς να μοιραστείς μαζί μας προσωπικές σκέψεις, συνομιλίες και καταστάσεις, γνωρίζοντας ότι αντιμετωπίζουμε κάθε περίπτωση με διακριτικότητα, υπευθυνότητα και σεβασμό.</p><p>Τα προσωπικά δεδομένα και οι πληροφορίες που μας εμπιστεύεσαι χρησιμοποιούνται αποκλειστικά για τις ανάγκες της συνεργασίας μας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR) και την ισχύουσα νομοθεσία. Δεν κοινοποιούνται σε τρίτους για διαφημιστικούς ή άλλους εμπορικούς σκοπούς και διατηρούνται μόνο για όσο διάστημα είναι απαραίτητο, σύμφωνα με τις νόμιμες υποχρεώσεις και την <a href="#privacy">Πολιτική Απορρήτου</a> μας.</p><p>Δεν δημοσιοποιούμε στοιχεία ή περιστατικά που αφορούν τους πελάτες μας.</p><p>Στο MEN'S CODE δεν χρειάζεται να εκθέσεις την προσωπική σου ζωή για να ζητήσεις καθοδήγηση. Στόχος μας είναι να δημιουργήσουμε ένα περιβάλλον εμπιστοσύνης, όπου μπορείς να μιλήσεις με άνεση, ειλικρίνεια και χωρίς τον φόβο της έκθεσης.</p></div></details>
-      <details><summary>Μπορώ να επιλέξω μόνο μία υπηρεσία χωρίς να αγοράσω πρόγραμμα;</summary><div class="ans"><p>Φυσικά! Μπορείς να επιλέξεις οποιαδήποτε από τις μεμονωμένες υπηρεσίες (One-off Services) του MEN'S CODE, χωρίς να είναι απαραίτητο να αγοράσεις κάποιο Coaching Program.</p><p>Εφόσον γνωρίζεις ήδη τι χρειάζεσαι, μπορείς να επιλέξεις απευθείας την υπηρεσία που σε ενδιαφέρει, μέσα από την <a href="#services">αναλυτική παρουσίαση των διαθέσιμων επιλογών μας</a>.</p><p>Αν δεν είσαι ακόμη σίγουρος ποια υπηρεσία ανταποκρίνεται καλύτερα στις ανάγκες σου, μπορούμε να το συζητήσουμε στη δωρεάν συνάντηση γνωριμίας των 20 λεπτών και να σε βοηθήσουμε να επιλέξεις την κατάλληλη.</p><p>Εσύ επιλέγεις τον τρόπο και το επίπεδο συνεργασίας που σου ταιριάζει.</p></div></details>
+      <details><summary>Πώς διασφαλίζεται η εμπιστευτικότητα;</summary><div class="ans"><p>Η εμπιστευτικότητα και ο σεβασμός στην ιδιωτικότητά σου αποτελούν βασικές αρχές του MEN'S CODE.</p><p>Όλες οι συναντήσεις, είτε πραγματοποιούνται online είτε δια ζώσης, είναι αυστηρά προσωπικές και one-to-one. Η συνεργασία μας βασίζεται στις δικές σου ανάγκες, εμπειρίες και προτεραιότητες. Μπορείς να μοιραστείς μαζί μας προσωπικές σκέψεις, συνομιλίες και καταστάσεις, γνωρίζοντας ότι αντιμετωπίζουμε κάθε περίπτωση με διακριτικότητα, υπευθυνότητα και σεβασμό.</p><p>Τα προσωπικά δεδομένα και οι πληροφορίες που μας εμπιστεύεσαι χρησιμοποιούνται αποκλειστικά για τις ανάγκες της συνεργασίας μας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR) και την ισχύουσα νομοθεσία. Δεν κοινοποιούνται σε τρίτους για διαφημιστικούς ή άλλους εμπορικούς σκοπούς και διατηρούνται μόνο για όσο διάστημα είναι απαραίτητο, σύμφωνα με τις νόμιμες υποχρεώσεις και την <a href="privacy/">Πολιτική Απορρήτου</a> μας.</p><p>Δεν δημοσιοποιούμε στοιχεία ή περιστατικά που αφορούν τους πελάτες μας.</p><p>Στο MEN'S CODE δεν χρειάζεται να εκθέσεις την προσωπική σου ζωή για να ζητήσεις καθοδήγηση. Στόχος μας είναι να δημιουργήσουμε ένα περιβάλλον εμπιστοσύνης, όπου μπορείς να μιλήσεις με άνεση, ειλικρίνεια και χωρίς τον φόβο της έκθεσης.</p></div></details>
+      <details><summary>Μπορώ να επιλέξω μόνο μία υπηρεσία χωρίς να αγοράσω πρόγραμμα;</summary><div class="ans"><p>Φυσικά! Μπορείς να επιλέξεις οποιαδήποτε από τις μεμονωμένες υπηρεσίες (One-off Services) του MEN'S CODE, χωρίς να είναι απαραίτητο να αγοράσεις κάποιο Coaching Program.</p><p>Εφόσον γνωρίζεις ήδη τι χρειάζεσαι, μπορείς να επιλέξεις απευθείας την υπηρεσία που σε ενδιαφέρει, μέσα από την <a href="services/">αναλυτική παρουσίαση των διαθέσιμων επιλογών μας</a>.</p><p>Αν δεν είσαι ακόμη σίγουρος ποια υπηρεσία ανταποκρίνεται καλύτερα στις ανάγκες σου, μπορούμε να το συζητήσουμε στη δωρεάν συνάντηση γνωριμίας των 20 λεπτών και να σε βοηθήσουμε να επιλέξεις την κατάλληλη.</p><p>Εσύ επιλέγεις τον τρόπο και το επίπεδο συνεργασίας που σου ταιριάζει.</p></div></details>
       <details><summary>Πώς μπορώ να καταλάβω ποια υπηρεσία ή ποιο πρόγραμμα είναι κατάλληλο για εμένα;</summary><div class="ans"><p>Δεν χρειάζεται να γνωρίζεις από πριν ποια υπηρεσία ή ποιο πρόγραμμα είναι το κατάλληλο για εσένα.</p><p>Μέσα από τη δωρεάν συνάντηση γνωριμίας θα έχουμε την ευκαιρία να συζητήσουμε τις ανάγκες, τις προτεραιότητες και τους στόχους σου, καθώς και τα σημεία στα οποία θα ήθελες να εστιάσεις.</p><p>Με βάση όσα θα συζητήσουμε, θα σε βοηθήσουμε να καταλάβεις ποιες επιλογές είναι πιο κοντά σε αυτό που αναζητάς και θα σου προτείνουμε την υπηρεσία ή το Coaching Program που θεωρούμε ότι ανταποκρίνεται καλύτερα στη δική σου περίπτωση.</p><p>Η πρότασή μας θα είναι πάντα εξατομικευμένη, χωρίς να υπάρχει καμία υποχρέωση να προχωρήσεις σε συνεργασία.</p><p>Στόχος μας δεν είναι να επιλέξεις το μεγαλύτερο πρόγραμμα, αλλά αυτό που πραγματικά χρειάζεσαι.</p></div></details>
     </div>
   </div></section>
@@ -920,7 +308,7 @@ h1:focus{outline:none}
       <label>Email *<input id="email" name="email" type="email" required autocomplete="email" inputmode="email"></label>
       <label class="full">Τηλέφωνο<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
       <label class="full">Μήνυμα<textarea id="msg" name="message" rows="4"></textarea></label>
-      <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="#privacy">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
+      <label class="consent full"><input type="checkbox" id="consent" required><span>Έχω διαβάσει και αποδέχομαι την <a href="privacy/">Πολιτική Απορρήτου</a> και τη χρήση των στοιχείων μου για την επικοινωνία μαζί σας. *</span></label>
       <button class="btn full" type="submit" id="send"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</button>
       <!-- Honeypot against spam bots: hidden from people, must stay empty -->
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -929,158 +317,9 @@ h1:focus{outline:none}
   </div></section>
 </main>
 
-<!-- =================== ΣΕΛΙΔΑ 2: ΥΠΗΡΕΣΙΕΣ =================== -->
-<main data-view="services" id="main-services" hidden>
-  <section class="band pagehead"><div class="wrap">
-    <div class="kicker">ΥΠΗΡΕΣΙΕΣ</div>
-    <h1>Υπηρεσίες &amp; τιμές</h1>
-    <p class="lead">Δύο τρόποι συνεργασίας: στοχευμένες one-off υπηρεσίες για μια συγκεκριμένη ανάγκη, ή coaching programs με διάρκεια, στόχους και προσωπικό πλάνο.</p>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <div class="kicker" lang="en">A. ONE-OFF SERVICES</div>
-    <h2>Εξατομικευμένες υπηρεσίες για συγκεκριμένες ανάγκες</h2>
-    <div class="offers" id="offers">
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-person"/></svg><div class="price">90€</div></div><h3 lang="en">MIRROR ME</h3><p style="color:var(--soft)">Ολοκληρωμένη προσωπική αξιολόγηση του τρόπου που επικοινωνείς, παρουσιάζεις τον εαυτό σου και συμπεριφέρεσαι σε νέες γνωριμίες.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ψηφιακό ερωτηματολόγιο και αξιολόγηση αυτοπαρουσίασης, επικοινωνιακού στυλ, συμπεριφοράς σε νέες γνωριμίες και σημείων προς βελτίωση.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Digital Mirror Report με προσωπική ανάλυση και πρακτικές προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Ερωτηματολόγιο και online συνάντηση έως 60 λεπτά.</dd></div></dl></details></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><div class="price">75€</div></div><h3 lang="en">DATING PROFILE ANALYSIS</h3><p style="color:var(--soft)">Αξιολόγηση και βελτιστοποίηση του προφίλ σου σε εφαρμογές γνωριμιών, για μια πιο ελκυστική και αυθεντική παρουσία.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Αξιολόγηση dating profile, φωτογραφιών, bio και πρώτης εντύπωσης. Προτάσεις για πιο αυθεντική και αποτελεσματική παρουσία.</dd></div><div><dt>Παραδοτέο</dt><dd>Personal Dating Profile Analysis Report με συγκεκριμένες παρατηρήσεις και προτάσεις.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή προφίλ/υλικού, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">COMMUNICATION &amp; BEHAVIOUR ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης σε όλα τα επίπεδα επικοινωνίας και συμπεριφοράς.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή κατάστασης, επικοινωνίας, συμπεριφορών και πιθανών σημείων προβληματισμού.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο feedback και προτάσεις για τα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><div class="price">65€</div></div><h3 lang="en">CHAT ANALYSIS</h3><p style="color:var(--soft)">Ανάλυση μιας υπάρχουσας συνομιλίας, ώστε να κατανοήσεις καλύτερα τον τρόπο που προσεγγίζεις και επικοινωνείς.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση μίας υπάρχουσας συνομιλίας: προσέγγιση, μηνύματα, ροή, εξέλιξη και πιθανά λάθη ή χαμένες ευκαιρίες.</dd></div><div><dt>Παραδοτέο</dt><dd>Προσωπική ανάλυση με σχόλια και πρακτικές προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Αποστολή συνομιλίας, αξιολόγηση και online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg><div class="price">125€</div></div><h3 lang="en">COMMUNICATION SIMULATOR &amp; CHAT ANALYSIS</h3><p style="color:var(--soft)">Πρακτική προσομοίωση επικοινωνίας για online dating με νέο match και αναλυτική αξιολόγηση της προσέγγισής σου.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Προσομοίωση επικοινωνίας μετά από νέο match, εξάσκηση σε μηνύματα και αντιδράσεις, αξιολόγηση επιλογών και προσωπικό feedback.</dd></div><div><dt>Παραδοτέο</dt><dd>Αξιολόγηση επικοινωνιακής προσέγγισης και εξατομικευμένες προτάσεις βελτίωσης.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Online simulator έως 30 λεπτά και προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
-      <article class="offer card"><div class="top"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><div class="price">65€</div></div><h3 lang="en">CONNECTION STRATEGY</h3><p style="color:var(--soft)">Εξατομικευμένο πλάνο για συγκεκριμένη γνωριμία, πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</p><details class="more" open><summary>Τι περιλαμβάνει</summary><dl><div><dt>Περιλαμβάνει</dt><dd>Ανάλυση συγκεκριμένης γνωριμίας ή περίπτωσης και στρατηγική για πρώτη προσέγγιση, δύσκολη συζήτηση ή επανασύνδεση.</dd></div><div><dt>Παραδοτέο</dt><dd>Εξατομικευμένο πλάνο προσέγγισης και συγκεκριμένα επόμενα βήματα.</dd></div><div><dt>Τρόπος &amp; διάρκεια</dt><dd>Προσωπική online συνάντηση έως 1 ώρα.</dd></div></dl></details></article>
-    </div>
-  </div></section>
-
-  <section class="band alt"><div class="wrap">
-    <div class="kicker" lang="en">B. COACHING PROGRAMS</div>
-    <h2>Ολοκληρωμένα προγράμματα καθοδήγησης</h2>
-    <p class="lead">Με προσωπική υποστήριξη και πρακτική εφαρμογή.</p>
-    <div class="progs">
-      <article class="prog card">
-        <div class="top"><div><small lang="en">MEN'S CODE</small><h3 lang="en">ONE MONTH</h3></div><div class="price">350€</div></div>
-        <div class="gold">Διάρκεια: 30 ημέρες</div>
-        <ul>
-          <li>Αρχική αξιολόγηση Digital Mirror, ανάλυση και καθορισμός στόχων (Mirror Me)</li>
-          <li>Διαμόρφωση και βελτίωση Dating Profile (Dating Profile Analysis)</li>
-          <li>2 αναλύσεις είτε συνομιλιών (Chat Analysis) είτε πραγματικών περιστατικών είτε πρακτικής άσκησης προσομοίωσης &amp; ανάλυσης (Communication Simulator &amp; Chat Analysis)</li>
-          <li>6 online συνεδρίες διάρκειας 45–60 λεπτών</li>
-          <li>Προσωπικό πλάνο βελτίωσης</li>
-        </ul>
-        <a class="btn ghost" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
-      </article>
-      <article class="prog card pick">
-        <span class="tag">Πιο ολοκληρωμένη εμπειρία</span>
-        <div class="top"><div><small lang="en">MEN'S CODE</small><h3 lang="en">TWO MONTHS</h3></div><div class="price">590€</div></div>
-        <div class="gold">Διάρκεια: 60 ημέρες</div>
-        <ul>
-          <li>Αρχική αξιολόγηση Digital Mirror, ανάλυση και καθορισμός στόχων (Mirror Me)</li>
-          <li>Διαμόρφωση και βελτίωση Dating Profile (Dating Profile Analysis)</li>
-          <li>Τουλάχιστον 2 αναλύσεις συνομιλιών (Chat Analysis) ή πραγματικών περιστατικών</li>
-          <li>2 πρακτικές ασκήσεις προσομοίωσης &amp; ανάλυση (Communication Simulator &amp; Chat Analysis)</li>
-          <li>10 online συνεδρίες διάρκειας 45–60 λεπτών</li>
-          <li>Προσωπικό πλάνο βελτίωσης</li>
-        </ul>
-        <a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a>
-      </article>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <div class="closer"><p>Δεν είσαι σίγουρος ποια υπηρεσία σου ταιριάζει;</p><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
-  </div></section>
-</main>
-
-<!-- =================== ΣΕΛΙΔΑ 3: Η ΠΡΟΣΕΓΓΙΣΗ ΜΟΥ =================== -->
-<main data-view="approach" id="main-approach" hidden>
-  <section class="band pagehead"><div class="wrap">
-    <div class="kicker" lang="en">MY PHILOSOPHY</div>
-    <h1>Η φιλοσοφία και ο τρόπος δουλειάς μου</h1>
-  </div></section>
-  <section class="appr band"><div class="wrap">
-    <!-- Αντικαταστήστε με πραγματική φωτογραφία του coach -->
-    <div class="pic"><img src="img/portrait.jpg" alt="Ο Γιώργος, ο άνθρωπος πίσω από το MEN'S CODE" width="365" height="677" loading="lazy" decoding="async"></div>
-    <div>
-      <div class="chap"><div class="kicker">01</div><h2 lang="en">Who I am &amp; the story behind MEN'S CODE</h2><p class="tag" lang="en">Behind MEN'S CODE, there is a real person.</p><p>Πίσω από το MEN'S CODE βρίσκομαι εγώ. Είμαι ο Γιώργος, 40 ετών και ζω στην Αθήνα. Ένας άνθρωπος με έντονο ενδιαφέρον για τις γνωριμίες, τις σχέσεις και, κυρίως, για τον τρόπο με τον οποίο επικοινωνούμε μεταξύ μας.</p><p>Η ιστορία μου με το dating δεν ξεκίνησε με τις εφαρμογές γνωριμιών. Από τα φοιτητικά μου χρόνια μου άρεσε το φλερτ σε όλες τις μορφές του. Μέσα από κοινές παρέες και κοινωνικές γνωριμίες, στα μπαράκια, αλλά και αργότερα online, σε πλατφόρμες όπως το mIRC, το Zoo και το Parea. Οι παλαιότεροι ίσως θυμούνται!</p><p>Στα 35 μου, μετά από έναν χωρισμό, βρέθηκα ξανά στον κόσμο των γνωριμιών. Μόνο που αυτή τη φορά τα πράγματα είχαν αλλάξει. Οι τρόποι επικοινωνίας είχαν εξελιχθεί, οι εφαρμογές είχαν μπει δυναμικά στο παιχνίδι και έπρεπε να προσαρμοστώ σε μια νέα πραγματικότητα. Χωρίς όμως να χρειαστεί να γίνω κάποιος άλλος.</p><p>Από τότε μέχρι σήμερα έχω κάνει πολλές γνωριμίες, έχω ερωτευτεί, έχω χωρίσει, έχω ζήσει όμορφες και έντονες στιγμές, έχω απογοητευτεί, έχω φάει τις χυλόπιτές μου και φυσικά έχω βγει σε αρκετά ραντεβού. Με λίγα λόγια, έχω γνωρίσει πολλές διαφορετικές πλευρές του σύγχρονου dating, όχι μέσα από τη θεωρία, αλλά μέσα από την προσωπική μου εμπειρία. Και συνεχίζω να το κάνω.</p><p>Αν υπάρχει ένα κομμάτι που με ενδιαφέρει ιδιαίτερα, αυτό είναι η επικοινωνία, η αντίληψη και η ανάλυση συμπεριφορών. Τι κρύβεται πίσω από μια απάντηση; Πότε υπάρχει πραγματικό ενδιαφέρον και πότε απλώς ευγένεια; Πώς αλλάζει ο τόνος μιας συζήτησης; Τι μας δείχνει η συμπεριφορά του άλλου και, εξίσου σημαντικό, τι φανερώνει η δική μας συμπεριφορά;</p><p>Γιατί το φλερτ δεν είναι μόνο οι σωστές λέξεις ή το κατάλληλο μήνυμα. Είναι και η επίγνωση του εαυτού μας. Να γνωρίζουμε τι αναζητούμε, να μπορούμε να διαχειριστούμε τις προσδοκίες μας και να καταλαβαίνουμε πότε μια γνωριμία εξελίσσεται θετικά και πότε χρειάζεται να δούμε τα πράγματα διαφορετικά. Η αυτοπεποίθηση, η στάση μας και ο τρόπος που διαχειριζόμαστε την απόρριψη παίζουν επίσης σημαντικό ρόλο.</p><p>Έχω τη δική μου επαγγελματική πορεία και η δημιουργία του MEN'S CODE δεν προέκυψε επειδή μια μέρα αποφάσισα να γίνω dating coach. Προέκυψε επειδή είναι κάτι που πραγματικά μου αρέσει. Είναι ένα αντικείμενο με το οποίο ασχολούμαι ήδη στην καθημερινότητά μου, συζητώ με φίλους και φίλες, ανταλλάσσω απόψεις και προσπαθώ να κατανοώ διαφορετικές καταστάσεις και συμπεριφορές.</p><p>Μου αρέσει να εξετάζω κάθε περίπτωση ξεχωριστά, να αναζητώ διαφορετικές οπτικές και να βρίσκω πρακτικούς τρόπους προσέγγισης. Δεν θεωρώ ότι έχω όλες τις απαντήσεις ούτε ότι υπάρχει μία συνταγή που λειτουργεί για όλους.</p><p>Κάπου εκεί γεννήθηκε η ιδέα του MEN'S CODE.</p><p>Βλέποντας πόσο έχουν αλλάξει οι γνωριμίες και η επικοινωνία τα τελευταία χρόνια, αλλά και πόσο συχνά οι άνδρες αναζητούν απαντήσεις μέσα από γενικές συμβουλές και έτοιμες συνταγές, ήθελα να δημιουργήσω κάτι διαφορετικό. Έναν χώρο όπου κάθε περίπτωση εξετάζεται ξεχωριστά, με βάση τον άνθρωπο, τις ανάγκες του και την πραγματική κατάσταση που αντιμετωπίζει.</p><p>Αυτό θέλω να προσφέρει το MEN'S CODE: προσωπική καθοδήγηση, ειλικρινή ανατροφοδότηση και πρακτική προσέγγιση σε ζητήματα γνωριμιών, επικοινωνίας και σχέσεων.</p><p>Και θέλω να το κάνω με τον δικό μου τρόπο: προσωπικά, με ειλικρίνεια και με ανθρώπους με τους οποίους υπάρχει ουσιαστική επικοινωνία και κοινή διάθεση για συνεργασία.</p></div>
-      <div class="chap"><div class="kicker">02</div><h2 lang="en">My philosophy</h2><p class="tag" lang="en">I don't believe in ready-made answers. I believe in understanding each situation.</p><p>Δεν πιστεύουμε στις έτοιμες συνταγές, στις γενικόλογες συμβουλές και στις εύκολες ατάκες που υπόσχονται αποτελέσματα. Πιστεύουμε ότι κάθε άνθρωπος, κάθε γνωριμία και κάθε επικοινωνία είναι διαφορετική και απαιτεί εξατομικευμένη προσέγγιση.</p><h3>Χωρίς ταμπέλες. Χωρίς έτοιμους ρόλους.</h3><p>Εδώ δεν θα ακούσεις για Alpha Males και Beta Males. Δεν πιστεύουμε ότι υπάρχουν συγκεκριμένα πρότυπα ανδρών στα οποία πρέπει να προσπαθήσεις να μοιάσεις, ούτε ότι χρειάζεται να υιοθετήσεις έναν ξένο προς εσένα χαρακτήρα για να πετύχεις στις γνωριμίες και στις σχέσεις.</p><p>Κάθε άνδρας έχει τη δική του προσωπικότητα, τον δικό του χαρακτήρα και το δικό του στυλ επικοινωνίας. Δεν προσπαθούμε να σε αλλάξουμε ούτε να σε μετατρέψουμε σε κάποιον άλλον. Αντίθετα, δουλεύουμε πάνω στον τρόπο προσέγγισης, την επικοινωνία και τη συμπεριφορά σου, αναγνωρίζοντας τα στοιχεία που μπορούν να εξελιχθούν και αξιοποιώντας καλύτερα τις δικές σου δυνατότητες.</p><p>Στόχος δεν είναι να γίνεις κάποιος άλλος. Είναι να εξελιχθείς, χωρίς να χάσεις την αυθεντικότητά σου.</p><h3>Βιωματική εμπειρία, όχι απλώς θεωρία</h3><p>Η βασική μου διαφοροποίηση είναι η βιωματική εμπειρία. Η ενασχόλησή μου με το σύγχρονο online dating δεν περιορίζεται στη θεωρία ή στην παρακολούθηση των εξελίξεων μέσα από μια οθόνη. Είμαι ενεργός στις εφαρμογές γνωριμιών, έχω προσωπική εμπειρία από πραγματικές συνομιλίες, γνωριμίες και ραντεβού και γνωρίζω στην πράξη τις προκλήσεις και τις αλλαγές στον τρόπο με τον οποίο επικοινωνούμε και φλερτάρουμε σήμερα.</p><p>Αυτή η εμπειρία αποτελεί τη βάση της προσέγγισής μου. Δεν σου μεταφέρω απλώς θεωρίες ή συμβουλές τρίτων. Μοιράζομαι γνώσεις, παρατηρήσεις και πρακτικές εμπειρίες, τις οποίες αξιοποιούμε για να εξετάσουμε τη δική σου περίπτωση και να αναζητήσουμε διαφορετικούς τρόπους προσέγγισης.</p><p>Όπου είναι δυνατό και με απόλυτο σεβασμό στην ιδιωτικότητα όλων, χρησιμοποιώ πραγματικά παραδείγματα και δικό μου βιωματικό υλικό. Όχι μόνο για να εξηγήσω όσα συζητάμε, αλλά και για να μπορείς να διαπιστώσεις ότι όσα πρεσβεύω δεν μένουν στη θεωρία. Αποτελούν στοιχεία που εφαρμόζω και στην προσωπική μου ζωή.</p><p>Η προσωπική εμπειρία δεν αποτελεί επαγγελματική πιστοποίηση ούτε σημαίνει ότι υπάρχει μία σωστή απάντηση για κάθε περίπτωση. Είναι, όμως, ένα ουσιαστικό μέρος της προσέγγισής μου, το οποίο συνδυάζεται με παρατήρηση, ανάλυση και πρακτική καθοδήγηση.</p><h3>Προσωπική επαφή, όχι προσωπική προβολή</h3><p>Επιλέγω συνειδητά να μη βρίσκομαι μπροστά από την κάμερα και να μην επιδιώκω προσωπική προβολή. Δεν με ενδιαφέρει να δημιουργήσω μια εικόνα μέσα από συνεχή βίντεο ή εντυπωσιακές ατάκες. Με ενδιαφέρει η ποιότητα της δουλειάς, η ουσιαστική συνεργασία και η αξία που θα αποκομίσεις από αυτήν.</p><p>Αυτό, φυσικά, δεν σημαίνει ότι δεν υπάρχει προσωπική επαφή. Μέσα από τη δωρεάν online συνάντηση γνωριμίας των 20 λεπτών μπορείς να με γνωρίσεις, να συζητήσουμε, να μάθεις περισσότερα για τη φιλοσοφία και τον τρόπο δουλειάς μου και να σχηματίσεις τη δική σου άποψη πριν αποφασίσεις αν θέλεις να συνεργαστούμε.</p><p>Σε όλη τη διάρκεια της συνεργασίας σου θα επικοινωνείς απευθείας μαζί μου. Δεν υπάρχουν ενδιάμεσοι συνεργάτες, τρίτα πρόσωπα ή ανάθεση της καθοδήγησής σου σε άλλους. Αναλαμβάνω προσωπικά κάθε περίπτωση, από την πρώτη συζήτηση μέχρι την ολοκλήρωση της υπηρεσίας ή του προγράμματός σου.</p><h3>Λίγες συνεργασίες. Περισσότερος χρόνος για τον καθένα.</h3><p>Δεν μας ενδιαφέρει να αναλάβουμε όσο το δυνατόν περισσότερες συνεργασίες. Προτεραιότητά μας είναι να μπορούμε να αφιερώνουμε τον απαραίτητο χρόνο και την προσοχή σε κάθε άνθρωπο που μας εμπιστεύεται.</p><p>Για αυτόν τον λόγο, αναλαμβάνω έως πέντε ενεργές συνεργασίες κάθε φορά στα μηνιαία και δίμηνα Coaching Programs.</p><p>Η επιλογή αυτή είναι συνειδητή. Κάθε περίπτωση απαιτεί διαφορετική προσέγγιση, προσωπική παρακολούθηση και ουσιαστική ενασχόληση. Θέλω να διατηρώ την ποιότητα της συνεργασίας και να έχω τον χρόνο που χρειάζεται για κάθε άνθρωπο.</p><p>Παράλληλα, φροντίζω να διατηρώ τη διαθεσιμότητα που απαιτείται και για όσους δεν επιθυμούν να ενταχθούν σε ένα ολοκληρωμένο Coaching Program, αλλά χρειάζονται βοήθεια σε ένα συγκεκριμένο ζήτημα μέσα από κάποια από τις μεμονωμένες υπηρεσίες του MEN'S CODE.</p><h3>Ειλικρίνεια πάνω από υποσχέσεις</h3><p>Δεν πιστεύουμε στις μαγικές λύσεις ούτε εγγυόμαστε συγκεκριμένα αποτελέσματα. Προσφέρουμε προσωπική καθοδήγηση, ειλικρινή ανατροφοδότηση, ανάλυση πραγματικών περιπτώσεων και πρακτική εξάσκηση, με βάση τις δικές σου ανάγκες και προτεραιότητες.</p><p>Δεν θα σου πω πάντα αυτό που θέλεις να ακούσεις. Θα συζητήσουμε με ειλικρίνεια και σεβασμό όσα παρατηρώ και όσα θεωρώ ότι αξίζει να δουλέψεις.</p><p>Γιατί τελικά, σημασία δεν έχει πόσο προβάλλεται κάποιος, αλλά πόση ουσιαστική αξία μπορεί να προσφέρει.</p><div class="motto"><p class="m" lang="en">BE YOURSELF. JUST BETTER.</p><p>Δεν χρειάζεται να γίνεις κάποιος άλλος για να εξελιχθείς. Χρειάζεται να κατανοήσεις καλύτερα τον εαυτό σου και να ανακαλύψεις τι μπορείς να κάνεις διαφορετικά, παραμένοντας αυθεντικός.</p></div></div>
-      <div class="chap"><div class="kicker">03</div><h2 lang="en">How we work</h2><p class="tag" lang="en">Every situation is different. So is our approach.</p><p>Δεν ακολουθούμε την ίδια διαδικασία για όλους. Η συνεργασία μας προσαρμόζεται στις ανάγκες, τους στόχους και την κατάσταση που αντιμετωπίζεις.</p><p>Στόχος δεν είναι να σου δώσουμε απλώς μερικές συμβουλές, αλλά να κατανοήσουμε καλύτερα τη δική σου περίπτωση και να εξετάσουμε μαζί πρακτικούς τρόπους προσέγγισης.</p><ol class="wsteps"><li class="card"><span class="n" aria-hidden="true">01</span><div><h3 lang="en">GET TO KNOW EACH OTHER</h3><p>Κάθε συνεργασία ξεκινά με μια δωρεάν online συνάντηση γνωριμίας διάρκειας 20 λεπτών. Είναι μια ευκαιρία να γνωριστούμε, να συζητήσουμε τι σε απασχολεί και να μάθεις περισσότερα για τον τρόπο που δουλεύω.</p></div></li><li class="card"><span class="n" aria-hidden="true">02</span><div><h3 lang="en">UNDERSTAND YOUR SITUATION</h3><p>Εξετάζουμε τις ανάγκες, τους προβληματισμούς και τους στόχους σου. Ανάλογα με την περίπτωση, μπορεί να δουλέψουμε πάνω στο dating profile σου, σε συγκεκριμένες συνομιλίες, σε πραγματικά περιστατικά ή στον τρόπο με τον οποίο προσεγγίζεις νέες γνωριμίες.</p></div></li><li class="card"><span class="n" aria-hidden="true">03</span><div><h3 lang="en">FIND THE RIGHT APPROACH</h3><p>Με βάση όσα έχουμε συζητήσει, επιλέγουμε την κατάλληλη υπηρεσία ή το Coaching Program που ανταποκρίνεται στις ανάγκες σου. Δεν υπάρχει μία λύση που ταιριάζει σε όλους.</p></div></li><li class="card"><span class="n" aria-hidden="true">04</span><div><h3 lang="en">PUT IT INTO PRACTICE</h3><p>Περνάμε από τη συζήτηση στην πράξη. Αναλύουμε συγκεκριμένες καταστάσεις, εξετάζουμε εναλλακτικές προσεγγίσεις και, όπου χρειάζεται, χρησιμοποιούμε πρακτικές ασκήσεις και προσομοιώσεις επικοινωνίας.</p></div></li><li class="card"><span class="n" aria-hidden="true">05</span><div><h3 lang="en">REVIEW &amp; DEVELOP</h3><p>Στα Coaching Programs, η συνεργασία μας εξελίσσεται μέσα από τακτικές online συναντήσεις, ανατροφοδότηση και επανεξέταση των καταστάσεων που προκύπτουν στην πορεία.</p></div></li></ol><p>Κάθε βήμα προσαρμόζεται στη δική σου περίπτωση, χωρίς έτοιμα σενάρια και προκαθορισμένες συνταγές.</p></div>
-      <div class="chap"><div class="kicker">04</div><h2 lang="en">Discretion &amp; trust</h2><p class="tag" lang="en">Your story stays personal.</p><p>Οι γνωριμίες, οι σχέσεις και οι προσωπικές εμπειρίες είναι ζητήματα που απαιτούν εμπιστοσύνη και διακριτικότητα.</p><p>Γνωρίζω ότι δεν είναι πάντα εύκολο να μοιραστείς προσωπικές σκέψεις, συνομιλίες ή καταστάσεις με έναν άνθρωπο που μόλις γνώρισες. Γι' αυτό θεωρώ ότι ο σεβασμός στην ιδιωτικότητα δεν είναι μια επιπλέον παροχή. Είναι βασική προϋπόθεση κάθε συνεργασίας.</p><p>Η επικοινωνία μας είναι προσωπική και one-to-one. Κάθε περίπτωση αντιμετωπίζεται με διακριτικότητα, χωρίς κριτική και χωρίς διάθεση έκθεσης.</p><p>Οι πληροφορίες που μοιράζεσαι μαζί μου αντιμετωπίζονται με υπευθυνότητα και σύμφωνα με την <a href="#privacy">Πολιτική Απορρήτου</a> και την ισχύουσα νομοθεσία.</p><p>Δεν χρειάζεται να αποδείξεις κάτι, να υιοθετήσεις έναν ρόλο ή να παρουσιάσεις μια διαφορετική εικόνα του εαυτού σου. Θέλω να μπορείς να μιλήσεις με ειλικρίνεια και να δουλέψουμε πάνω σε όσα πραγματικά σε απασχολούν.</p></div>
-    </div>
-  </div></section>
-  <section class="band alt final"><div class="wrap">
-    <div class="kicker" style="justify-content:center">05</div>
-    <h2 lang="en">Let's work on your <em>next chapter.</em></h2>
-    <p class="tag" lang="en">Every new beginning starts with a conversation.</p>
-    <p>Ίσως θέλεις να βελτιώσεις τον τρόπο με τον οποίο γνωρίζεις νέους ανθρώπους. Ίσως σε προβληματίζει μια συγκεκριμένη επικοινωνία ή θέλεις να επιστρέψεις στο dating με διαφορετική προσέγγιση. Ίσως ακόμη και να σε προβληματίζουν κάποιες συμπεριφορές μέσα στη σχέση σου.</p><p>Όποια κι αν είναι η αφετηρία σου, το πρώτο βήμα είναι να καταλάβουμε τι χρειάζεσαι. Δεν χρειάζεται να έχεις όλες τις απαντήσεις πριν ξεκινήσουμε. Αρκεί να θέλεις να εξετάσεις τι μπορεί να λειτουργήσει καλύτερα για εσένα.</p><p>Κλείσε μια δωρεάν online συνάντηση γνωριμίας 20 λεπτών. Θα συζητήσουμε τις ανάγκες σου, θα γνωριστούμε και θα έχεις την ευκαιρία να μάθεις περισσότερα για τη φιλοσοφία και τον τρόπο που δουλεύω, πριν αποφασίσεις αν το MEN'S CODE είναι η κατάλληλη επιλογή για εσένα.</p>
-    <div class="cta" style="justify-content:center"><a class="btn" href="#contact">Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
-  </div></section>
-</main>
-
-<!-- =================== ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ & COOKIES =================== -->
-<!-- Τα πεδία σε [αγκύλες] πρέπει να συμπληρωθούν πριν τη δημοσίευση. -->
-<main data-view="privacy" id="main-privacy" hidden>
-  <section class="band pagehead"><div class="wrap">
-    <div class="kicker" lang="en">GDPR</div>
-    <h1>Πολιτική Απορρήτου &amp; Cookies</h1>
-    <p class="lead">Τελευταία ενημέρωση: <time datetime="2026-12-04">4 Δεκεμβρίου 2026</time></p>
-  </div></section>
-  <section class="band legal"><div class="wrap">
-    <p>Σέβομαι την ιδιωτικότητά σας. Η παρούσα πολιτική εξηγεί ποια προσωπικά δεδομένα συλλέγονται μέσω του ιστότοπου MEN'S CODE, για ποιο σκοπό, πόσο διατηρούνται και ποια δικαιώματα έχετε, σύμφωνα με τον Γενικό Κανονισμό για την Προστασία Δεδομένων (ΕΕ) 2016/679 (GDPR) και τον ν. 4624/2019.</p>
-
-    <h2>1. Υπεύθυνος επεξεργασίας</h2>
-    <p>Υπεύθυνος επεξεργασίας είναι ο/η <span class="todo">[Ονοματεπώνυμο]</span>, ιδιώτης, που παρέχει υπηρεσίες προσωπικής καθοδήγησης με την επωνυμία MEN'S CODE.</p>
-    <ul>
-      <li>Email επικοινωνίας: <span class="todo">[Email]</span></li>
-    </ul>
-
-    <h2>2. Ποια δεδομένα συλλέγονται</h2>
-    <p><b>Φόρμα επικοινωνίας.</b> Όταν στέλνετε τη φόρμα, συλλέγονται το ονοματεπώνυμο, το email, το τηλέφωνο (προαιρετικά), το μήνυμά σας και η επιβεβαίωση ότι αποδεχτήκατε την παρούσα πολιτική. Παρακαλώ μη συμπεριλαμβάνετε στο μήνυμα ευαίσθητα στοιχεία, όπως πληροφορίες υγείας, που δεν χρειάζονται για να επικοινωνήσουμε.</p>
-    <p><b>Τεχνικά δεδομένα.</b> Όπως κάθε ιστότοπος, ο διακομιστής φιλοξενίας καταγράφει αυτόματα βασικά τεχνικά στοιχεία κάθε επίσκεψης (διεύθυνση IP, ημερομηνία και ώρα, σελίδα, τύπο φυλλομετρητή) για λόγους ασφάλειας και ορθής λειτουργίας.</p>
-    <p>Ο ιστότοπος <b>δεν</b> χρησιμοποιεί εργαλεία στατιστικών (analytics), διαφημιστικά ή κοινωνικά plugins, ούτε cookies παρακολούθησης.</p>
-
-    <h2>3. Σκοπός και νομική βάση</h2>
-    <ul>
-      <li><b>Απάντηση στο αίτημά σας και οργάνωση της δωρεάν γνωριμίας:</b> λήψη μέτρων πριν από τη σύναψη σύμβασης, κατόπιν αιτήματός σας (άρθρο 6 παρ. 1 στοιχ. β΄ GDPR).</li>
-      <li><b>Ασφάλεια και λειτουργία του ιστότοπου (τεχνικά δεδομένα):</b> έννομο συμφέρον (άρθρο 6 παρ. 1 στοιχ. στ΄ GDPR).</li>
-    </ul>
-    <p>Τα δεδομένα σας δεν χρησιμοποιούνται για διαφήμιση, δεν πωλούνται και δεν χρησιμοποιούνται για αυτοματοποιημένη λήψη αποφάσεων ή κατάρτιση προφίλ.</p>
-
-    <h2>4. Αποδέκτες</h2>
-    <p>Τα δεδομένα σας τα βλέπω μόνο εγώ. Για τη λειτουργία του ιστότοπου χρησιμοποιούνται οι παρακάτω πάροχοι, που ενεργούν ως εκτελούντες την επεξεργασία για λογαριασμό μου:</p>
-    <ul>
-      <li>Λήψη και αποθήκευση των μηνυμάτων της φόρμας: πλατφόρμα της DataMaster (booking.datamaster.gr), που φιλοξενείται στη HappyByte με διακομιστές εντός ΕΕ. Τα μηνύματα αποθηκεύονται κρυπτογραφημένα και διαγράφονται αυτόματα μετά το διάστημα διατήρησης της ενότητας 5. Για την προστασία από spam, η φόρμα κάνει έναν σύντομο αυτόματο έλεγχο στον browser σας (ALTCHA), χωρίς cookies και χωρίς τρίτες υπηρεσίες.</li>
-      <li>Φιλοξενία του ιστότοπου: HappyByte (Ελλάδα), με διακομιστές εντός ΕΕ, μέσω του κατασκευαστή και διαχειριστή του ιστότοπου DataMaster (<a href="https://datamaster.gr" target="_blank" rel="noopener">datamaster.gr</a>).</li>
-      <li>Πάροχος email για τη λήψη και απάντηση των μηνυμάτων: <span class="todo">[Πάροχος email]</span></li>
-    </ul>
-    <p>Κάποιοι πάροχοι μπορεί να επεξεργάζονται δεδομένα εκτός Ευρωπαϊκού Οικονομικού Χώρου. Σε αυτή την περίπτωση η διαβίβαση γίνεται με τις κατάλληλες εγγυήσεις του GDPR, όπως απόφαση επάρκειας ή τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής.</p>
-    <p>Οι γραμματοσειρές του ιστότοπου φιλοξενούνται στον ίδιο διακομιστή, οπότε δεν στέλνεται κανένα στοιχείο σας σε τρίτους (π.χ. Google Fonts) όταν ανοίγετε τη σελίδα.</p>
-
-    <h2>5. Πόσο διατηρούνται</h2>
-    <ul>
-      <li>Μηνύματα της φόρμας: για όσο χρειάζεται για να σας απαντήσω και να οργανώσουμε τη γνωριμία, και το πολύ <span class="todo">[12 μήνες]</span> αν δεν προκύψει συνεργασία. Αν συνεργαστούμε, ισχύουν οι όροι της συνεργασίας μας.</li>
-      <li>Τεχνικά αρχεία καταγραφής: σύμφωνα με την πολιτική του παρόχου φιλοξενίας, συνήθως λίγες εβδομάδες.</li>
-    </ul>
-
-    <h2>6. Cookies και τοπική αποθήκευση</h2>
-    <p>Ο ιστότοπος <b>δεν χρησιμοποιεί cookies</b> και δεν αποθηκεύει καμία πληροφορία στον φυλλομετρητή σας (π.χ. local storage). Γι' αυτό δεν εμφανίζεται μήνυμα συγκατάθεσης για cookies.</p>
-    <p>Αν στο μέλλον προστεθούν εργαλεία που χρησιμοποιούν cookies (π.χ. στατιστικά ή σύστημα κρατήσεων), η πολιτική θα ενημερωθεί και θα ζητείται η συγκατάθεσή σας πριν ενεργοποιηθούν.</p>
-
-    <h2>7. Τα δικαιώματά σας</h2>
-    <p>Έχετε δικαίωμα πρόσβασης στα δεδομένα σας, διόρθωσης, διαγραφής, περιορισμού της επεξεργασίας, φορητότητας και εναντίωσης στην επεξεργασία που βασίζεται σε έννομο συμφέρον. Για να ασκήσετε οποιοδήποτε δικαίωμα, στείλτε email στο <span class="todo">[Email]</span>. Θα απαντήσω μέσα σε έναν μήνα.</p>
-    <p>Αν θεωρείτε ότι η επεξεργασία παραβιάζει τη νομοθεσία, μπορείτε να υποβάλετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (Κηφισίας 1-3, 115 23 Αθήνα, <a href="https://www.dpa.gr" rel="noopener" target="_blank">www.dpa.gr</a>).</p>
-
-    <h2>8. Ασφάλεια</h2>
-    <p>Ο ιστότοπος λειτουργεί με κρυπτογραφημένη σύνδεση (HTTPS) και η πρόσβαση στα μηνύματα επιτρέπεται μόνο σε μένα. Η διακριτικότητα είναι βασική αρχή της δουλειάς μου.</p>
-
-    <h2>9. Ανήλικοι</h2>
-    <p>Οι υπηρεσίες απευθύνονται σε ενήλικες. Δεν συλλέγω εν γνώσει μου δεδομένα ατόμων κάτω των 18 ετών.</p>
-
-    <h2>10. Αλλαγές</h2>
-    <p>Η πολιτική μπορεί να ενημερωθεί όταν αλλάξει ο τρόπος λειτουργίας του ιστότοπου. Η ημερομηνία τελευταίας ενημέρωσης αναγράφεται στην αρχή της σελίδας.</p>
-  </div></section>
-</main>
-
 <footer class="band"><div class="wrap">
-  <a href="#home"><img src="img/logo.jpg" alt="MEN'S CODE Dating &amp; Relationship Coaching, αρχική σελίδα" width="360" height="360" loading="lazy" decoding="async"></a>
-  <div class="links" role="navigation" aria-label="Σύνδεσμοι υποσέλιδου"><a href="#home">Αρχική</a><a href="#services">Υπηρεσίες</a><a href="#approach">Η προσέγγισή μου</a><a href="#contact">Επικοινωνία</a><a href="#privacy">Πολιτική Απορρήτου &amp; Cookies</a></div>
+  <a href="./"><img src="img/logo.jpg" alt="MEN'S CODE Dating &amp; Relationship Coaching, αρχική σελίδα" width="360" height="360" loading="lazy" decoding="async"></a>
+  <div class="links" role="navigation" aria-label="Σύνδεσμοι υποσέλιδου"><a href="./">Αρχική</a><a href="services/">Υπηρεσίες</a><a href="approach/">Η προσέγγισή μου</a><a href="#contact">Επικοινωνία</a><a href="privacy/">Πολιτική Απορρήτου &amp; Cookies</a></div>
   <div class="fmeta">
   <p>© 2026 MEN'S CODE · <span lang="en">Dating &amp; Relationship Coaching</span></p>
   <p class="credit">Σχεδιασμός &amp; ανάπτυξη: <a href="https://datamaster.gr" target="_blank" rel="noopener">DataMaster</a></p>
@@ -1090,116 +329,6 @@ h1:focus{outline:none}
 <!-- Sticky CTA, phones only -->
 <div class="bar" id="bar"><a class="btn" href="#contact"><svg aria-hidden="true"><use href="#i-cal" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>Κλείσε δωρεάν γνωριμία 20&nbsp;λεπτών</a></div>
 
-<script>
-{
-
-  const views=[...document.querySelectorAll('main[data-view]')];
-  /* Per-view title and description (the three "pages" share one HTML file) */
-  const meta={
-    home:[document.title,document.querySelector('meta[name=description]').content],
-    services:["Υπηρεσίες & τιμές | MEN'S CODE","One-off υπηρεσίες από 65€ και coaching programs 30 ή 60 ημερών: dating profile, ανάλυση συνομιλιών, προσομοίωση επικοινωνίας και προσωπικό πλάνο βελτίωσης."],
-    approach:["Η προσέγγισή μου | MEN'S CODE","Ο Γιώργος, ο άνθρωπος πίσω από το MEN'S CODE: η ιστορία, η φιλοσοφία και ο τρόπος δουλειάς. Χωρίς έτοιμες συνταγές, με κατανόηση της κάθε περίπτωσης."],
-    privacy:["Πολιτική Απορρήτου & Cookies | MEN'S CODE","Πώς ο ιστότοπος MEN'S CODE χειρίζεται τα προσωπικά δεδομένα της φόρμας επικοινωνίας. Ο ιστότοπος δεν χρησιμοποιεί cookies ούτε εργαλεία παρακολούθησης."]
-  };
-  const descEl=document.querySelector('meta[name=description]');
-  const focusHeading=v=>{const h1=document.querySelector('main[data-view="'+v+'"] h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true});}};
-  /* Skip link: jump to the heading of the view on screen, without changing the URL */
-  document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();focusHeading(current);document.querySelector('main[data-view="'+current+'"]').scrollIntoView();});
-  let current='';
-  const route=()=>{
-    const h=location.hash.slice(1)||'home';
-    const v=views.some(m=>m.dataset.view===h)?h:'home';
-    views.forEach(m=>m.hidden=m.dataset.view!==v);
-    document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    const target=v==='home'&&h!=='home'?document.getElementById(h):null;
-    if(target)target.scrollIntoView();
-    else if(v!==current||h==='home')window.scrollTo(0,0);
-    if(meta[v]){document.title=meta[v][0];descEl.content=meta[v][1];}
-    /* Moving to another view: put keyboard and screen reader focus on its heading */
-    if(current&&v!==current&&!target)focusHeading(v);
-    current=v;
-  };
-  addEventListener('hashchange',route);route();
-
-  /* Service details: folded behind "Τι περιλαμβάνει" on phones, always open on wider screens */
-  const wide=matchMedia('(min-width:640px)');
-  const setMore=()=>document.querySelectorAll('details.more').forEach(d=>d.open=wide.matches);
-  setMore();wide.addEventListener('change',setMore);
-
-
-  const bar=document.getElementById('bar'),seen=new Set();
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.classList.toggle('off',seen.size>0);},{rootMargin:'0px'});
-    [document.querySelector('.hero .cta'),document.getElementById('contact'),document.querySelector('footer')].forEach(el=>io.observe(el));
-  }
-
-  /* Scroll reveal on touch devices (desktop keeps the hover effects) */
-  const touch=matchMedia('(hover:none),(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(touch&&!still&&'IntersectionObserver' in window){
-    document.documentElement.classList.add('rv');
-    const rio=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.style.transitionDelay=Math.min(i++,4)*70+'ms';t.classList.remove('rvi');rio.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},900);});},{rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('main .card,main details:not(.more)').forEach(el=>{el.classList.add('rvi');rio.observe(el);});
-  }
-
-  /* ---------- Contact form: sends to DataMaster's platform (booking.datamaster.gr, Contact forms) ----------
-     Setup (see README, "Contact form"): on the platform create the client, switch on Contact forms,
-     add this site's domain to the allowed origins and create a form with the default fields
-     (name, email, phone, message, consent). Paste the site key and the form code below. */
-  const DM_API='https://booking.datamaster.gr/api/v1';
-  const DM_SITE_KEY='pk_live_XXXX';   // the site's public key (Websites & keys)
-  const DM_FORM='contact';            // the form code (Messages → Contact forms)
-
-  const f=document.getElementById('f'),ok=document.getElementById('ok'),send=document.getElementById('send');
-  const sendLabel=send.innerHTML;
-  const show=(msg,isErr)=>{ok.hidden=false;ok.classList.toggle('err',!!isErr);ok.textContent=msg;};
-  const dm=(path,opt={})=>fetch(DM_API+path,{...opt,credentials:'omit',mode:'cors',
-    headers:{Accept:'application/json','X-DM-Site-Key':DM_SITE_KEY,...(opt.body?{'Content-Type':'application/json'}:{})}});
-  const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
-  /* ALTCHA proof of work: find n with sha256(salt+n) == challenge (runs in the browser, under a second). */
-  let altchaJob=null;
-  const solveAltcha=()=>altchaJob||(altchaJob=(async()=>{
-    const r=await dm('/altcha?locale=el');if(!r.ok)throw new Error('altcha '+r.status);
-    const c=await r.json(),enc=new TextEncoder(),max=c.maxnumber||1e6,want=String(c.challenge).toLowerCase();
-    for(let i=0;i<=max;i+=500){
-      const hs=await Promise.all(Array.from({length:Math.min(500,max-i+1)},(_,k)=>crypto.subtle.digest('SHA-256',enc.encode(c.salt+(i+k)))));
-      const k=hs.findIndex(h=>hex(h)===want);
-      if(k>=0)return btoa(JSON.stringify({algorithm:c.algorithm,challenge:c.challenge,number:i+k,salt:c.salt,signature:c.signature}));
-    }
-    throw new Error('altcha unsolved');
-  })().catch(e=>{altchaJob=null;throw e;}));
-  const configured=!DM_SITE_KEY.includes('XXXX');
-  /* Start the check when the visitor starts filling the form, so sending is instant. */
-  if(configured)f.addEventListener('focusin',()=>{solveAltcha().catch(()=>{});},{once:true});
-
-  f.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const v=id=>f.querySelector('#'+id).value.trim();
-    const email=f.querySelector('#email');
-    if(!v('name')||!email.value||!email.validity.valid||!f.querySelector('#consent').checked){
-      show('Συμπλήρωσε ονοματεπώνυμο, έγκυρο email και αποδέξου την Πολιτική Απορρήτου.',true);return;}
-    if(v('website'))return;
-    if(!configured){
-      show('Η φόρμα δεν έχει ρυθμιστεί ακόμα (λείπει το site key), οπότε το μήνυμα δεν στάλθηκε.',true);return;}
-    send.disabled=true;send.textContent='Αποστολή…';
-    try{
-      const altcha=await solveAltcha();altchaJob=null;   // a solution is used once
-      const res=await dm('/forms/'+encodeURIComponent(DM_FORM)+'/submissions?locale=el',{method:'POST',body:JSON.stringify({
-        answers:{name:v('name'),email:v('email'),phone:v('phone'),message:v('msg'),consent:true},
-        locale:'el',page_url:location.origin+location.pathname,altcha,website:''})});
-      const data=await res.json().catch(()=>({}));
-      if(!res.ok){
-        const code=data.error&&data.error.code;
-        if(code==='rate_limited')throw new Error('Πολλές προσπάθειες σε λίγο χρόνο. Δοκίμασε ξανά σε λίγα λεπτά.');
-        if(code==='validation_failed')throw new Error('Έλεγξε τα στοιχεία της φόρμας και δοκίμασε ξανά.');
-        throw new Error('');
-      }
-      f.reset();
-      show('Ευχαριστώ! Το μήνυμά σου στάλθηκε. Θα επικοινωνήσω μαζί σου σύντομα για να κανονίσουμε τη δωρεάν γνωριμία.');
-    }catch(err){
-      show(err.message||'Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
-    }finally{send.disabled=false;send.innerHTML=sendLabel;}
-  });
-}
-</script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
