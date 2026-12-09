@@ -47,4 +47,4 @@ The policy is `privacy/index.html`. Fill in the placeholders highlighted in red 
 
 ## Still pending from the client
 
-FAQ and "Η φιλοσοφία μου" texts are the client's final texts (December 2026). Client confirmed (9 Dec 2026): free intro is 20 minutes, mentioned in nearby copy; every booking button reads exactly «Κλείσε δωρεάν συνάντηση γνωριμίας»; programs say «Online Sessions»; contact email info@menscode.gr. Still open: controller name and email provider in the privacy policy, final photos (new hero photo coming from the client). Contact form: create the client, site key and form on booking.datamaster.gr and paste the key (see "Contact form setup").
+FAQ and "Η φιλοσοφία μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form: create the client, site key and form on booking.datamaster.gr and paste the key (see "Contact form setup").
