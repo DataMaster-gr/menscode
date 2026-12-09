@@ -664,6 +664,19 @@ footer p{margin:0}
   details:hover{border-color:rgba(232,207,152,.6)}
 }
 
+/* Touch devices (no hover): tap feedback + scroll reveal instead of hover */
+@media(hover:none),(pointer:coarse){
+  .card,details,summary{-webkit-tap-highlight-color:transparent}
+  .card:active{border-color:rgba(232,207,152,.7);background:linear-gradient(180deg,#221d17,var(--panel2) 60%);box-shadow:0 12px 30px -20px rgba(201,169,106,.5);transition-duration:.12s}
+  details:active{border-color:rgba(232,207,152,.6)}
+  .btn:active{filter:brightness(1.1)}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference),(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .card:active{transform:scale(.98)}
+  .btn:active{transform:scale(.97)}
+  html.rv .card,html.rv details{transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .25s,background .25s,box-shadow .25s}
+  html.rv .rvi{opacity:0;transform:translateY(18px)}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.card,.card svg.i,.card .price,.bar{transition:none}
@@ -1026,6 +1039,14 @@ h1:focus{outline:none}
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.classList.toggle('off',seen.size>0);},{rootMargin:'0px'});
     [document.querySelector('.hero .cta'),document.getElementById('contact'),document.querySelector('footer')].forEach(el=>io.observe(el));
+  }
+
+  /* Scroll reveal on touch devices (desktop keeps the hover effects) */
+  const touch=matchMedia('(hover:none),(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(touch&&!still&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('rv');
+    const rio=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.style.transitionDelay=Math.min(i++,4)*70+'ms';t.classList.remove('rvi');rio.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},900);});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('main .card,main details').forEach(el=>{el.classList.add('rvi');rio.observe(el);});
   }
 
   /* ---------- Contact form: sends an email via Web3Forms (https://web3forms.com) ----------
