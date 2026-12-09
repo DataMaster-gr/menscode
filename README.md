@@ -30,14 +30,14 @@ The form posts to `contact.php` on the same server, which validates it and sends
 - Spam protection, all on the server and without third parties: honeypot field `website` (must stay empty), minimum fill time of 3 seconds (signed token, valid for 2 hours), rate limit of 5 messages per 10 minutes per IP (timestamps only, under a hash of the IP, in the server's temp folder), no more than 3 links per message, and posts from other sites are refused.
 - Server-side validation: name 2–100 characters, valid e-mail, optional phone, message up to 5,000 characters, consent required. CR/LF are rejected in header fields, and the subject and names are UTF-8 encoded, so Greek arrives intact.
 - Error codes: `validation_failed` (with `fields`), `too_fast`, `expired`, `rate_limited`, `send_failed`, `not_configured`. SMTP errors are written to the PHP error log without any visitor data.
-- The GitHub Pages preview, the Claude preview and a local file cannot run PHP, so there the form shows a "not active in the preview" notice and sends nothing.
+- Where PHP does not run (GitHub Pages preview, Claude preview, local file) nothing is sent and the form shows its usual generic error. The site shows no developer notes to visitors.
 - If a field is added to the form, add it to the POST body in `js/site.js` and to the validation and e-mail text in `contact.php`.
 
 ## Privacy policy & cookies
 
 The site sets no cookies, stores nothing in the browser and loads nothing from third parties (fonts are self-hosted in `fonts/`), so no cookie banner is shown. The policy is linked from the footer and the contact form.
 
-The policy is `privacy/index.html`. Fill in the placeholders highlighted in red before launch: controller name and contact email, e-mail provider, retention period. Do not add a postal address or phone number (the controller is a private individual). If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
+The policy is `privacy/index.html`. It names no person, address or phone (the controller is a private individual); contact is info@menscode.gr, retention 12 months. If the client wants their name, the e-mail provider's name or another retention period in it, edit sections 1, 4 and 5. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
 
 ## SEO & metadata
 
@@ -49,4 +49,4 @@ The policy is `privacy/index.html`. Fill in the placeholders highlighted in red 
 
 ## Still pending from the client
 
-FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form: create `menscode-config.php` on the server with the SMTP account and recipient (see "Contact form setup").
+FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, final photos. Contact form: create `menscode-config.php` on the server with the SMTP account and recipient (see "Contact form setup").

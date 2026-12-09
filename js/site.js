@@ -24,27 +24,24 @@
   if(f){
   /* ---------- Contact form: posts to contact.php on the same server, which e-mails it over SMTP ----------
      Settings (SMTP, recipient) are on the server only, outside the web root: see README, "Contact form".
-     Static previews (GitHub Pages, Claude preview, local file) cannot run PHP, so there the form shows a demo notice. */
+     Where PHP does not run (static previews), sending shows the usual generic error. */
   const ENDPOINT='contact.php';
-  const DEMO=location.protocol==='file:'||/(^|\.)(github\.io|claude\.ai|claudeusercontent\.com)$/.test(location.hostname);
-  const DEMO_MSG='Η φόρμα δεν είναι ενεργή στην προεπισκόπηση του ιστότοπου. Θα λειτουργεί κανονικά όταν ο ιστότοπος ανέβει στη διεύθυνσή του.';
 
   const ok=document.getElementById('ok'),send=document.getElementById('send');
   const sendLabel=send.innerHTML;
   const show=(msg,isErr)=>{ok.hidden=false;ok.classList.toggle('err',!!isErr);ok.textContent=msg;};
-  class Demo extends Error{}
   const call=async(opt={})=>{
     const res=await fetch(ENDPOINT,{...opt,credentials:'same-origin',cache:'no-store',
       headers:{Accept:'application/json',...(opt.body?{'Content-Type':'application/json'}:{})}});
     const type=res.headers.get('content-type')||'';
-    if(!type.includes('json')){if([404,405,501].includes(res.status)||res.ok)throw new Demo();throw new Error('');}
+    if(!type.includes('json'))throw new Error('');
     return {res,data:await res.json().catch(()=>({}))};
   };
   /* Signed start time from the server: it rejects forms sent faster than a person can fill them. */
   let tokenJob=null;
   const getToken=()=>tokenJob||(tokenJob=call().then(({res,data})=>{if(!res.ok||!data.token)throw new Error((data.error&&data.error.message)||'');return data.token;})
     .catch(e=>{tokenJob=null;throw e;}));
-  if(!DEMO)f.addEventListener('focusin',()=>{getToken().catch(()=>{});},{once:true});
+  f.addEventListener('focusin',()=>{getToken().catch(()=>{});},{once:true});
 
   f.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -53,7 +50,6 @@
     if(!v('name')||!email.value||!email.validity.valid||!f.querySelector('#consent').checked){
       show('Συμπλήρωσε ονοματεπώνυμο, έγκυρο email και αποδέξου την Πολιτική Απορρήτου.',true);return;}
     if(v('website'))return;
-    if(DEMO){show(DEMO_MSG);return;}
     send.disabled=true;send.textContent='Αποστολή…';
     try{
       const token=await getToken();
@@ -68,8 +64,7 @@
       f.reset();
       show(data.message||'Ευχαριστώ! Το μήνυμά σου στάλθηκε. Θα επικοινωνήσω μαζί σου σύντομα για να κανονίσουμε τη δωρεάν γνωριμία.');
     }catch(err){
-      if(err instanceof Demo)show(DEMO_MSG);
-      else show(err.message||'Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
+      show(err.message||'Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
     }finally{send.disabled=false;send.innerHTML=sendLabel;}
   });
   }
