@@ -371,6 +371,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:calc(var(--barh) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p,b,li,dd,summary,.btn{overflow-wrap:break-word}
 h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
 h2{font-size:clamp(30px,7.6vw,48px)}
 h3{font-size:21px}
@@ -378,6 +379,7 @@ p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%}
 .gold{color:var(--gold)}
+.nw{white-space:nowrap}
 .band{padding-block:52px;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 .alt{background:var(--panel)}
 .wrap{max-width:1200px;margin:0 auto}
@@ -617,9 +619,10 @@ footer p{margin:0}
   .photo{max-width:none;aspect-ratio:auto;height:min(76svh,640px);align-self:center}
   .diff .wrap{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,5vw,64px);align-items:center}
   .diff .pic{aspect-ratio:1/2;max-height:620px}
-  .vals{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:34px 0}
+  .vals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:34px 0}
   .vals .card{display:block;text-align:center;padding:20px 16px}
-  .vals .card:last-child{grid-column:auto}
+  .vals .card,.vals .card:last-child{grid-column:span 2}
+  .vals .card:nth-child(4){grid-column:2/span 2}
   .vals .card svg{margin:0 auto 12px;display:block}
   .vals b{margin-bottom:8px}
   .vals p{font-size:14px}
@@ -647,10 +650,18 @@ footer p{margin:0}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 }
 
-/* ---------- Hover motion, only where a real pointer exists ---------- */
+/* ---------- 1100px and up ---------- */
 @media(min-width:1100px){
   .brand span{display:inline}
 }
+
+/* ---------- 1240px and up: the 5 value cards fit in one row (below this they go 3 + 2) ---------- */
+@media(min-width:1240px){
+  .vals{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .vals .card,.vals .card:nth-child(4),.vals .card:last-child{grid-column:auto}
+}
+
+/* ---------- Hover motion, only where a real pointer exists ---------- */
 
 @media(hover:hover) and (pointer:fine){
   .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -738,7 +749,7 @@ h1:focus{outline:none}
       <h2>Κάθε περίπτωση απαιτεί διαφορετική προσέγγιση.</h2>
       <p class="lead">Δεν πιστεύω στις έτοιμες συνταγές και στις γενικές συμβουλές. Κάθε άνθρωπος, κάθε γνωριμία και κάθε επικοινωνία είναι διαφορετική. Γι' αυτό η συνεργασία μας βασίζεται στη <span class="gold">δική σου προσωπικότητα και πραγματικότητα</span>, στις δικές σου ανάγκες και προτεραιότητες.</p>
       <div class="vals">
-        <div class="card"><svg class="i" aria-hidden="true"><use href="#i-person"/></svg><b lang="en">PERSONAL APPROACH</b><p>Άμεση συνεργασία one-to-one.</p></div>
+        <div class="card"><svg class="i" aria-hidden="true"><use href="#i-person"/></svg><b lang="en">PERSONAL APPROACH</b><p>Άμεση συνεργασία <span class="nw">one-to-one</span>.</p></div>
         <div class="card"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><b lang="en">REAL EXPERIENCE</b><p>Βιωματική εξοικείωση με το σύγχρονο dating.</p></div>
         <div class="card"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><b lang="en">CUSTOM ANALYSIS</b><p>Ανάλυση συγκεκριμένων περιπτώσεων.</p></div>
         <div class="card"><svg class="i" aria-hidden="true"><use href="#i-train"/></svg><b lang="en">PRACTICAL TRAINING</b><p>Πρακτική εξάσκηση και προσομοιώσεις.</p></div>
