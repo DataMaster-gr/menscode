@@ -19,23 +19,32 @@ Until the key is set, the form shows a "not configured" message and sends nothin
 
 ## Switching the form to booking.datamaster.gr
 
-Do this once the site content is final. The form markup can stay as it is; only the submit code and the policy change.
+Do this once the site content is final. Only the *Contact forms* product of the platform is used (not bookings). Source: the platform's `docs/api.md`, `docs/embedding.md` and `docs/tenant-onboarding.md`.
 
-**Needed from DataMaster first**
-- Endpoint URL for a new request (or the widget/embed code, if that is the chosen route).
-- How the site authenticates (public site key, form id, none) and whether the key may be public in the page.
-- Field names and which are required. The form sends: name, email, phone (optional), message (optional), consent (yes), and a honeypot.
-- Response format for success and error, so the page can show the right message.
-- CORS allowed for the final domain (and the preview, if needed).
-- Who gets notified (email to the client, entry in the platform or both), where the data is stored (EU?) and for how long.
-- Whether a widget or script would set cookies or load anything from booking.datamaster.gr in the visitor's browser.
+**How the platform's contact form works**
+- Endpoint: `POST https://booking.datamaster.gr/api/v1/forms/{form code}/submissions` (the form definition is at `GET …/forms/{form code}`).
+- Auth: header `X-DM-Site-Key: pk_live_…` (public key, safe in the page) and the page's `Origin` must be in the site's *allowed origins*. CORS is answered by the platform for those origins only. Requests are sent without cookies.
+- Body: `{ "answers": { "name", "email", "phone", "message", "consent": true }, "locale": "el", "page_url", "altcha", "website": "" }`. The answer keys are the field keys set in the form builder; a new form starts with exactly name, email, phone, message, consent. `website` is the honeypot (must be empty).
+- Spam check: ALTCHA proof of work is required. `GET /api/v1/altcha` returns `{algorithm, challenge, salt, signature, maxnumber}`; the page finds `number` with `sha256(salt + number) == challenge` and sends `base64(JSON.stringify({algorithm, challenge, number, salt, signature}))` as `altcha`.
+- Success: `201 { "data": { "id", "message" } }`. Errors: `{ "error": { "code", "message", "fields" } }`, codes `validation_failed` (fields keyed `answers.{key}`), `altcha_failed`, `invalid_site`, `module_disabled`, `not_found`, `rate_limited` (5 per 10 minutes per IP and key).
+- Notifications: the business gets a "new message" e-mail (reply-to = the sender) at the recipients set on the form (empty = the business e-mail). The sender gets a fixed "we got your message" e-mail only if switched on (it never repeats the text).
+- Storage: messages are kept encrypted in the platform's inbox (*Messages → Inbox*, owners and managers only), on DataMaster's HappyByte hosting, and deleted after the client's data retention period (GDPR purge job).
 
-**Changes in `index.html`**
-1. In the script, block "Contact form": set `FORM_ENDPOINT` to the booking.datamaster.gr endpoint, replace `FORM_ACCESS_KEY` with its key (or remove it), and change the `body` payload to the service's field names. Keep the honeypot, the validation and the "not configured" guard.
-2. Adjust the success/error check to the service's response format.
-3. Privacy policy (`#privacy` view): set the form provider to DataMaster / booking.datamaster.gr (as processor on behalf of the controller), the storage location and the retention period, and remove any Web3Forms mention.
-4. If the integration loads a script, iframe or anything that sets cookies, update the policy's cookie section and add a real consent banner.
-5. Update this README (remove the Web3Forms steps) and send a test request from the live site.
+**Two ways to integrate**
+- **A. Keep this site's form (recommended):** the design stays exactly as it is and no script is loaded from another domain. The submit code calls the API directly and solves the ALTCHA in the page (about 25 lines with `crypto.subtle`).
+- **B. Platform widget:** `<script src="https://booking.datamaster.gr/widget/v1/widget.js" defer></script>` and `<dm-contact site="pk_live_…" form="contact"></dm-contact>`. Fields and texts are managed in the admin, but the form renders in its own style (Shadow DOM; only `--dm-primary`, `--dm-radius`, `--dm-font` can be themed) and loads a ~60 KB script from booking.datamaster.gr. It stores nothing in the browser.
+
+**Setup on the platform (DataMaster)**
+1. `/super`: create the client (tenant), switch on *Contact forms*, set the contact e-mail and the privacy notice URL (`https://<domain>/#privacy`).
+2. *Sites*: allowed origins = the live domain with and without `www` (plus any staging URL). Copy the `pk_live_…` key.
+3. Client admin: *Messages → Contact forms → New*, form code e.g. `contact`, keep the default fields, set the Greek success message and the notification recipient. Decide whether the sender gets the automatic reply.
+4. Sign the DPA with the client (`docs/dpa-template.md` in the platform repo).
+
+**Changes in `index.html` (option A)**
+1. Script block "Contact form": endpoint `https://booking.datamaster.gr/api/v1/forms/contact/submissions`, site key instead of `FORM_ACCESS_KEY`, payload as above, ALTCHA solve before sending, map `validation_failed` / `rate_limited` to messages. Keep the validation and the "not configured" guard.
+2. Rename the honeypot input to `website` (or map it).
+3. Privacy policy (`#privacy` view): form provider = DataMaster (booking.datamaster.gr) as processor on behalf of the controller, data kept in the platform's inbox on HappyByte servers in the EU, the retention period set on the platform; remove any Web3Forms mention.
+4. Update this README (remove the Web3Forms steps) and send a test request from the live domain; check the e-mail is not in spam.
 
 ## Privacy policy & cookies
 
@@ -53,4 +62,4 @@ The policy is the `#privacy` view in `index.html`. Fill in the placeholders high
 
 ## Still pending from the client
 
-FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form switch to booking.datamaster.gr (details from DataMaster, see above).
+FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form switch to booking.datamaster.gr (see above: tenant, site key and form code to be created on the platform).
