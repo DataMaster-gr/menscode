@@ -22,35 +22,29 @@
 
   const f=document.getElementById('f');
   if(f){
-  /* ---------- Contact form: sends to DataMaster's platform (booking.datamaster.gr, Contact forms) ----------
-     Setup (see README, "Contact form"): on the platform create the client, switch on Contact forms,
-     add this site's domain to the allowed origins and create a form with the default fields
-     (name, email, phone, message, consent). Paste the site key and the form code below. */
-  const DM_API='https://booking.datamaster.gr/api/v1';
-  const DM_SITE_KEY='pk_live_XXXX';   // the site's public key (Websites & keys)
-  const DM_FORM='contact';            // the form code (Messages → Contact forms)
+  /* ---------- Contact form: posts to contact.php on the same server, which e-mails it over SMTP ----------
+     Settings (SMTP, recipient) are on the server only, outside the web root: see README, "Contact form".
+     Static previews (GitHub Pages, Claude preview, local file) cannot run PHP, so there the form shows a demo notice. */
+  const ENDPOINT='contact.php';
+  const DEMO=location.protocol==='file:'||/(^|\.)(github\.io|claude\.ai|claudeusercontent\.com)$/.test(location.hostname);
+  const DEMO_MSG='Η φόρμα δεν είναι ενεργή στην προεπισκόπηση του ιστότοπου. Θα λειτουργεί κανονικά όταν ο ιστότοπος ανέβει στη διεύθυνσή του.';
 
   const ok=document.getElementById('ok'),send=document.getElementById('send');
   const sendLabel=send.innerHTML;
   const show=(msg,isErr)=>{ok.hidden=false;ok.classList.toggle('err',!!isErr);ok.textContent=msg;};
-  const dm=(path,opt={})=>fetch(DM_API+path,{...opt,credentials:'omit',mode:'cors',
-    headers:{Accept:'application/json','X-DM-Site-Key':DM_SITE_KEY,...(opt.body?{'Content-Type':'application/json'}:{})}});
-  const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
-  /* ALTCHA proof of work: find n with sha256(salt+n) == challenge (runs in the browser, under a second). */
-  let altchaJob=null;
-  const solveAltcha=()=>altchaJob||(altchaJob=(async()=>{
-    const r=await dm('/altcha?locale=el');if(!r.ok)throw new Error('altcha '+r.status);
-    const c=await r.json(),enc=new TextEncoder(),max=c.maxnumber||1e6,want=String(c.challenge).toLowerCase();
-    for(let i=0;i<=max;i+=500){
-      const hs=await Promise.all(Array.from({length:Math.min(500,max-i+1)},(_,k)=>crypto.subtle.digest('SHA-256',enc.encode(c.salt+(i+k)))));
-      const k=hs.findIndex(h=>hex(h)===want);
-      if(k>=0)return btoa(JSON.stringify({algorithm:c.algorithm,challenge:c.challenge,number:i+k,salt:c.salt,signature:c.signature}));
-    }
-    throw new Error('altcha unsolved');
-  })().catch(e=>{altchaJob=null;throw e;}));
-  const configured=!DM_SITE_KEY.includes('XXXX');
-  /* Start the check when the visitor starts filling the form, so sending is instant. */
-  if(configured)f.addEventListener('focusin',()=>{solveAltcha().catch(()=>{});},{once:true});
+  class Demo extends Error{}
+  const call=async(opt={})=>{
+    const res=await fetch(ENDPOINT,{...opt,credentials:'same-origin',cache:'no-store',
+      headers:{Accept:'application/json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+    const type=res.headers.get('content-type')||'';
+    if(!type.includes('json')){if([404,405,501].includes(res.status)||res.ok)throw new Demo();throw new Error('');}
+    return {res,data:await res.json().catch(()=>({}))};
+  };
+  /* Signed start time from the server: it rejects forms sent faster than a person can fill them. */
+  let tokenJob=null;
+  const getToken=()=>tokenJob||(tokenJob=call().then(({res,data})=>{if(!res.ok||!data.token)throw new Error((data.error&&data.error.message)||'');return data.token;})
+    .catch(e=>{tokenJob=null;throw e;}));
+  if(!DEMO)f.addEventListener('focusin',()=>{getToken().catch(()=>{});},{once:true});
 
   f.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -59,25 +53,23 @@
     if(!v('name')||!email.value||!email.validity.valid||!f.querySelector('#consent').checked){
       show('Συμπλήρωσε ονοματεπώνυμο, έγκυρο email και αποδέξου την Πολιτική Απορρήτου.',true);return;}
     if(v('website'))return;
-    if(!configured){
-      show('Η φόρμα δεν έχει ρυθμιστεί ακόμα (λείπει το site key), οπότε το μήνυμα δεν στάλθηκε.',true);return;}
+    if(DEMO){show(DEMO_MSG);return;}
     send.disabled=true;send.textContent='Αποστολή…';
     try{
-      const altcha=await solveAltcha();altchaJob=null;   // a solution is used once
-      const res=await dm('/forms/'+encodeURIComponent(DM_FORM)+'/submissions?locale=el',{method:'POST',body:JSON.stringify({
-        answers:{name:v('name'),email:v('email'),phone:v('phone'),message:v('msg'),consent:true},
-        locale:'el',page_url:location.origin+location.pathname,altcha,website:''})});
-      const data=await res.json().catch(()=>({}));
-      if(!res.ok){
-        const code=data.error&&data.error.code;
-        if(code==='rate_limited')throw new Error('Πολλές προσπάθειες σε λίγο χρόνο. Δοκίμασε ξανά σε λίγα λεπτά.');
-        if(code==='validation_failed')throw new Error('Έλεγξε τα στοιχεία της φόρμας και δοκίμασε ξανά.');
-        throw new Error('');
+      const token=await getToken();
+      const {res,data}=await call({method:'POST',body:JSON.stringify({
+        name:v('name'),email:v('email'),phone:v('phone'),message:v('msg'),consent:true,
+        website:v('website'),token,page_url:location.origin+location.pathname})});
+      if(!res.ok||!data.ok){
+        const er=data.error||{};
+        if(er.code==='expired')tokenJob=null;   // fetch a fresh start time next try
+        throw new Error(er.message||'');
       }
       f.reset();
-      show('Ευχαριστώ! Το μήνυμά σου στάλθηκε. Θα επικοινωνήσω μαζί σου σύντομα για να κανονίσουμε τη δωρεάν γνωριμία.');
+      show(data.message||'Ευχαριστώ! Το μήνυμά σου στάλθηκε. Θα επικοινωνήσω μαζί σου σύντομα για να κανονίσουμε τη δωρεάν γνωριμία.');
     }catch(err){
-      show(err.message||'Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
+      if(err instanceof Demo)show(DEMO_MSG);
+      else show(err.message||'Κάτι πήγε στραβά και το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.',true);
     }finally{send.disabled=false;send.innerHTML=sendLabel;}
   });
   }

@@ -14,28 +14,30 @@ Static site for MEN'S CODE (dating & relationship coaching). No build step: depl
 
 ## Contact form setup
 
-The form sends each request to DataMaster's platform, [booking.datamaster.gr](https://booking.datamaster.gr) (its *Contact forms* product, not bookings). The site keeps its own form design and calls the platform's public API directly; no script is loaded from another domain. Messages land in the platform's inbox and the client gets a "new message" e-mail.
+The form posts to `contact.php` on the same server, which validates it and sends it immediately as an e-mail over SMTP. Nothing is stored (no database, no message files, no cron). The reply-to of each e-mail is the visitor, so the client simply presses Reply. Needs PHP 8.1+ with the OpenSSL extension.
 
-**Setup on the platform (DataMaster)**
-1. `/super`: create the client (tenant), switch on *Contact forms*, set the contact e-mail and the privacy notice URL (`https://<domain>/privacy/`).
-2. *Sites*: allowed origins = the live domain with and without `www` (plus any staging URL). Copy the `pk_live_…` key.
-3. Client admin: *Messages → Contact forms → New*, form code `contact`, keep the default fields (name, email, phone, message, consent), set the notification recipient and decide whether the sender gets the automatic reply.
-4. Sign the DPA with the client (`docs/dpa-template.md` in the platform repo).
+**Settings stay out of this public repository.** `contact.php` holds no passwords or addresses. It reads them from `menscode-config.php`, which lives on the server one level above the web root, so it can never be downloaded and is never committed (it is in `.gitignore`). Only `config.example.php`, with placeholders, is in the repo.
 
-**In `js/site.js`**: search for `DM_SITE_KEY` and paste the key (and `DM_FORM` if the code is not `contact`). Until then the form shows a "not configured" message and sends nothing. Then send a test request from the live domain and check the e-mail is not in spam. The form only works from an allowed origin, so it cannot be tested from the preview or from a local file.
+**Deploy**
+1. Upload the site folder to the web root as usual (including `contact.php`; `config.example.php` is not needed on the server).
+2. Copy `config.example.php` to `menscode-config.php` one level above the web root (e.g. next to `public_html/`, not inside it) and fill in: SMTP host, port, user and password, `from_email` (a mailbox on the site's domain, for SPF/DKIM), `to_email` (where messages arrive) and a long random `secret` (`php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'`). Set its permissions to 600 if the host allows it.
+3. If the host does not allow files above the web root, set the environment variable `MENSCODE_CONFIG` to the file's path, or as a last resort put `menscode-config.php` next to `contact.php` (PHP files are executed, not shown, but outside the web root is safer).
+4. Send a test message from the live domain and check that it does not land in spam.
 
-**How it works** (platform docs: `docs/api.md`)
-- `POST https://booking.datamaster.gr/api/v1/forms/{form code}/submissions` with header `X-DM-Site-Key`; CORS is answered for allowed origins only, requests carry no cookies.
-- Body: `{ "answers": { "name", "email", "phone", "message", "consent": true }, "locale": "el", "page_url", "altcha", "website": "" }` (`website` = honeypot, must be empty).
-- Spam check (ALTCHA): `GET /api/v1/altcha` gives a challenge; the page finds `number` with `sha256(salt + number) == challenge` using `crypto.subtle` and sends `base64(JSON.stringify({algorithm, challenge, number, salt, signature}))`. It starts when the visitor first focuses the form, so sending feels instant. One solution per submission.
-- `201 { "data": { "id", "message" } }` on success; errors `{ "error": { "code", "message", "fields" } }` (`validation_failed`, `altcha_failed`, `rate_limited` = 5 per 10 minutes, `invalid_site`, `module_disabled`, `not_found`).
-- If a field is added to the form on the platform, add it to the HTML form and to `answers` too.
+**How it works**
+- `GET contact.php` returns a signed start time (`token`); `site.js` fetches it when the visitor first focuses the form.
+- `POST contact.php` with JSON `{ name, email, phone, message, consent, website, token, page_url }`. Answers `{ "ok": true, "message" }` or `{ "ok": false, "error": { "code", "message", "fields" } }`; the form shows the message as it is.
+- Spam protection, all on the server and without third parties: honeypot field `website` (must stay empty), minimum fill time of 3 seconds (signed token, valid for 2 hours), rate limit of 5 messages per 10 minutes per IP (timestamps only, under a hash of the IP, in the server's temp folder), no more than 3 links per message, and posts from other sites are refused.
+- Server-side validation: name 2–100 characters, valid e-mail, optional phone, message up to 5,000 characters, consent required. CR/LF are rejected in header fields, and the subject and names are UTF-8 encoded, so Greek arrives intact.
+- Error codes: `validation_failed` (with `fields`), `too_fast`, `expired`, `rate_limited`, `send_failed`, `not_configured`. SMTP errors are written to the PHP error log without any visitor data.
+- The GitHub Pages preview, the Claude preview and a local file cannot run PHP, so there the form shows a "not active in the preview" notice and sends nothing.
+- If a field is added to the form, add it to the POST body in `js/site.js` and to the validation and e-mail text in `contact.php`.
 
 ## Privacy policy & cookies
 
 The site sets no cookies, stores nothing in the browser and loads nothing from third parties (fonts are self-hosted in `fonts/`), so no cookie banner is shown. The policy is linked from the footer and the contact form.
 
-The policy is `privacy/index.html`. Fill in the placeholders highlighted in red before launch: controller name and contact email, inbox provider, retention period. Do not add a postal address or phone number (the controller is a private individual). If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
+The policy is `privacy/index.html`. Fill in the placeholders highlighted in red before launch: controller name and contact email, e-mail provider, retention period. Do not add a postal address or phone number (the controller is a private individual). If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
 
 ## SEO & metadata
 
@@ -47,4 +49,4 @@ The policy is `privacy/index.html`. Fill in the placeholders highlighted in red 
 
 ## Still pending from the client
 
-FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form: create the client, site key and form on booking.datamaster.gr and paste the key (see "Contact form setup").
+FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, controller name and email in the privacy policy, final photos. Contact form: create `menscode-config.php` on the server with the SMTP account and recipient (see "Contact form setup").
