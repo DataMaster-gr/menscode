@@ -1,0 +1,28 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local settings (never commit)
+.env
+.env.*
+*.key
+*.pem
+
+# Tooling, if ever added
+node_modules/
+*.log
+
+# Internal material: keep it out of this public repo
+_private/
+private/
+notes/
+audit/
+screenshots/
+brief*.md
+*.docx
+*.xlsx
+*.pdf
