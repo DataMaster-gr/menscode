@@ -1,4 +1,4 @@
-/* MEN'S CODE: shared script for all pages (home, services, approach, privacy) */
+/* MEN'S CODE: shared script for all pages (home, services, approach, privacy, terms) */
 {
   /* Service details: folded behind "Τι περιλαμβάνει" on phones, always open on wider screens */
   const wide=matchMedia('(min-width:640px)');
