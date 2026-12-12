@@ -30,17 +30,8 @@ location ~ (^/\.(?!well-known)|^/README\.md$|^/config\.example\.php$|menscode-co
 
 **After going live (Plesk settings, not in Git)**
 - Hosting Settings → Preferred domain: the domain without www, so www redirects with a 301 (`.htaccess` does it too, for pages Apache serves).
-- SSL/TLS Certificates: turn on "Redirect from http to https" and HSTS (once https works on both the domain and www).
-- Plesk's nginx serves images, fonts, CSS, JS and .html files itself, so the headers and caching in `.htaccess` do not reach them. Add under Apache & nginx Settings → Additional nginx directives:
-
-```
-add_header X-Content-Type-Options "nosniff" always;
-add_header X-Frame-Options "SAMEORIGIN" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
-location ~* ^/(img|fonts)/ { expires 1y; add_header Cache-Control "public, immutable"; add_header X-Content-Type-Options "nosniff" always; }
-location ~* ^/(css|js)/ { expires 30d; add_header X-Content-Type-Options "nosniff" always; }
-```
+- Hosting Settings: "Redirect visitors from HTTP to HTTPS" on.
+- Security headers and HSTS: Apache & nginx Settings → Additional headers (set 2026-12-12): `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`, `Strict-Transport-Security: max-age=31536000`. Browser caching comes from `.htaccess`.
 - CSS and JS links carry `?v=YYYYMMDD`: change it in all pages (and `404.html`) whenever `site.css` or `site.js` changes, so returning visitors get the new file. A changed image needs a new file name.
 - On hosts where PHP may only touch the web root (open_basedir), `menscode-config.php` sits next to `contact.php` (blocked by `.htaccess`) and the rate-limit counters go to `.menscode-rl/` there.
 
