@@ -1,0 +1,15 @@
+# Keep repository files that are not part of the site from being served.
+# (Plesk Git deploys the whole repository into the web root.)
+<IfModule mod_authz_core.c>
+  # Dot-files such as .gitignore and .htaccess, but not .well-known (needed for SSL certificates)
+  <FilesMatch "^\.(?!well-known)">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "^(README\.md|config\.example\.php|menscode-config\.php)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# Friendly behaviour
+Options -Indexes
+DirectoryIndex index.html
