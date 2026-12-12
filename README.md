@@ -18,7 +18,17 @@ The form posts to `contact.php` on the same server, which validates it and sends
 
 **Settings stay out of this public repository.** `contact.php` holds no passwords or addresses. It reads them from `menscode-config.php`, which lives on the server one level above the web root, so it can never be downloaded and is never committed (it is in `.gitignore`). Only `config.example.php`, with placeholders, is in the repo.
 
-**Deploy**
+**Deploy on Plesk (Git)**
+1. Websites & Domains → the domain → Git → Add Repository → Remote Git hosting. Repository URL `https://github.com/datamaster-gr/menscode.git` while the repo is public, or `git@github.com:datamaster-gr/menscode.git` once it is private: Plesk then shows an SSH public key, add it on GitHub under Settings → Deploy keys (read-only).
+2. Deployment mode Automatic, branch `main`, deployment path `httpdocs` (the document root). Copy the webhook URL Plesk shows into GitHub → Settings → Webhooks (push events) so every push to `main` goes live.
+3. `.htaccess` keeps `README.md`, `config.example.php` and dot-files from being served (Apache). For nginx-only static serving, also add the directive below under Apache & nginx Settings → Additional nginx directives.
+4. Create `menscode-config.php` in the subscription folder above `httpdocs` (e.g. `/var/www/vhosts/<domain>/menscode-config.php`) as in step 2 of "Deploy" below. It is never touched by Git deployments.
+
+```
+location ~ (^/\.(?!well-known)|^/README\.md$|^/config\.example\.php$|menscode-config\.php$) { deny all; }
+```
+
+**Deploy (any other host)**
 1. Upload the site folder to the web root as usual (including `contact.php`; `config.example.php` is not needed on the server).
 2. Copy `config.example.php` to `menscode-config.php` one level above the web root (e.g. next to `public_html/`, not inside it) and fill in: SMTP host, port, user and password, `from_email` (a mailbox on the site's domain, for SPF/DKIM), `to_email` (where messages arrive) and a long random `secret` (`php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'`). Set its permissions to 600 if the host allows it.
 3. If the host does not allow files above the web root, set the environment variable `MENSCODE_CONFIG` to the file's path, or as a last resort put `menscode-config.php` next to `contact.php` (PHP files are executed, not shown, but outside the web root is safer).
@@ -49,4 +59,4 @@ The policy is `privacy/index.html`. The controller is Αποστολής Γιώ�
 
 ## Still pending from the client
 
-FAQ and "Η προσέγγισή μου" texts are the client's final texts (December 2026). Still open: confirmation of 20 vs 15 minutes and button wording, final photos. Contact form: create `menscode-config.php` on the server with the SMTP account and recipient (see "Contact form setup").
+FAQ and "Η φιλοσοφία μου" texts are the client's final texts (December 2026). Still open: final photos. Contact form: create `menscode-config.php` on the server with the SMTP account and recipient (see "Contact form setup").
