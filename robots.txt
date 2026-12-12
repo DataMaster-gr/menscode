@@ -1,4 +1,3 @@
-# Domain not final: replace https://menscode.gr if the site goes live elsewhere
 User-agent: *
 Allow: /
 
