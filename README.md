@@ -7,6 +7,7 @@ Static site for MEN'S CODE (dating & relationship coaching). No build step: depl
   - `services/index.html` → `/services/` (Υπηρεσίες)
   - `approach/index.html` → `/approach/` (Η φιλοσοφία μου)
   - `privacy/index.html` → `/privacy/` (Πολιτική Απορρήτου & Cookies)
+  - `terms/index.html` → `/terms/` (Όροι χρήσης)
 - `css/site.css` and `js/site.js`: shared by all pages (design, effects, contact form). Links between pages are relative, so the site works at the domain root or in a sub-folder.
 - The menu, footer, icons and sticky button are repeated in each page: change them in all four files.
 - Old one-file links (`/#services`, `/#approach`, `/#privacy`) are redirected to the new pages by a small script in `index.html`.
@@ -55,6 +56,10 @@ location ~ (^/\.(?!well-known)|^/README\.md$|^/config\.example\.php$|menscode-co
 The site sets no cookies, stores nothing in the browser and loads nothing from third parties (fonts are self-hosted in `fonts/`), so no cookie banner is shown. The policy is linked from the footer and the contact form.
 
 The policy is `privacy/index.html`. The controller is Αποστολής Γιώργος, in the last section (10), with contact info@menscode.gr (no address or phone: the controller is a private individual); retention 12 months. The page has `noindex, follow`, is left out of `sitemap.xml` and is not linked from the footer: visitors reach it from the contact form's consent checkbox and from the in-text links in the FAQ and on /approach/. If the client wants the e-mail provider's name or another retention period in it, edit sections 3, 4 and 10. If analytics, a booking widget or any other cookie-setting tool is added later, update the policy and add a real consent banner.
+
+## Terms of use
+
+`terms/index.html` holds the client's «Όροι χρήσης» text (Dec 2026) verbatim, with only typo fixes. It is linked only from the footer «Όροι χρήσης» link on every page (also 404.html), has `noindex, follow` like the privacy policy and is left out of `sitemap.xml`. When the client changes the text, update the «Τελευταία ενημέρωση» date at the top.
 
 ## SEO & metadata
 
