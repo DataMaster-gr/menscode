@@ -21,13 +21,8 @@
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>
 
-# Security headers (for responses Apache serves; see README for files nginx serves itself)
-<IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-</IfModule>
+# Security headers (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS) are set in
+# Plesk: Apache & nginx Settings -> Additional headers, so they reach files nginx serves too.
 
 # Browser caching: pages are re-checked every time, images and fonts kept for a year,
 # CSS and JS for a month (their links carry ?v=..., change it when you edit them)
