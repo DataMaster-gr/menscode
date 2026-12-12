@@ -28,6 +28,22 @@ The form posts to `contact.php` on the same server, which validates it and sends
 location ~ (^/\.(?!well-known)|^/README\.md$|^/config\.example\.php$|menscode-config\.php$) { deny all; }
 ```
 
+**After going live (Plesk settings, not in Git)**
+- Hosting Settings → Preferred domain: the domain without www, so www redirects with a 301 (`.htaccess` does it too, for pages Apache serves).
+- SSL/TLS Certificates: turn on "Redirect from http to https" and HSTS (once https works on both the domain and www).
+- Plesk's nginx serves images, fonts, CSS, JS and .html files itself, so the headers and caching in `.htaccess` do not reach them. Add under Apache & nginx Settings → Additional nginx directives:
+
+```
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+location ~* ^/(img|fonts)/ { expires 1y; add_header Cache-Control "public, immutable"; add_header X-Content-Type-Options "nosniff" always; }
+location ~* ^/(css|js)/ { expires 30d; add_header X-Content-Type-Options "nosniff" always; }
+```
+- CSS and JS links carry `?v=YYYYMMDD`: change it in all pages (and `404.html`) whenever `site.css` or `site.js` changes, so returning visitors get the new file. A changed image needs a new file name.
+- On hosts where PHP may only touch the web root (open_basedir), `menscode-config.php` sits next to `contact.php` (blocked by `.htaccess`) and the rate-limit counters go to `.menscode-rl/` there.
+
 **Deploy (any other host)**
 1. Upload the site folder to the web root as usual (including `contact.php`; `config.example.php` is not needed on the server).
 2. Copy `config.example.php` to `menscode-config.php` one level above the web root (e.g. next to `public_html/`, not inside it) and fill in: SMTP host, port, user and password, `from_email` (a mailbox on the site's domain, for SPF/DKIM), `to_email` (where messages arrive) and a long random `secret` (`php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'`). Set its permissions to 600 if the host allows it.

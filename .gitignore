@@ -29,3 +29,4 @@ brief*.md
 *.docx
 *.xlsx
 *.pdf
+.menscode-rl/

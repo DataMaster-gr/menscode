@@ -50,7 +50,7 @@ function load_config(): array
         __DIR__ . '/menscode-config.php',             // fallback only (git-ignored); PHP files are never shown as text
     ]);
     foreach ($candidates as $path) {
-        if (is_file($path) && is_readable($path)) {
+        if (@is_file($path) && @is_readable($path)) {
             $cfg = require $path;
             if (is_array($cfg)) {
                 return $cfg;
@@ -63,10 +63,15 @@ function load_config(): array
 
 $cfg = load_config();
 foreach (['smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'from_email', 'to_email', 'secret'] as $k) {
-    if (empty($cfg[$k])) {
+    // empty, or still the placeholder from config.example.php
+    if (empty($cfg[$k]) || str_starts_with((string) $cfg[$k], 'CHANGE-ME')) {
         error_log('[contact.php] missing setting: ' . $k);
         fail(503, 'not_configured', 'Η φόρμα δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.');
     }
+}
+if (strlen((string) $cfg['secret']) < 32) {
+    error_log('[contact.php] secret too short: use at least 32 random characters');
+    fail(503, 'not_configured', 'Η φόρμα δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.');
 }
 
 /* ---------- Same-site only: a browser on another site cannot post here ---------- */
@@ -173,8 +178,17 @@ if ($fields) {
 /* ---------- Rate limit: timestamps only, under a hash of the IP, in the server's temp folder ---------- */
 function rate_limited(string $secret): bool
 {
-    $dir = rtrim(sys_get_temp_dir(), '/\\') . '/menscode-rl';
-    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
+    // The server's temp folder, or, where the host's open_basedir allows only the web root,
+    // a dot-folder next to this file (.htaccess keeps it from being served).
+    $dir = null;
+    foreach ([rtrim(sys_get_temp_dir(), '/\\') . '/menscode-rl', __DIR__ . '/.menscode-rl'] as $try) {
+        if ((@is_dir($try) || @mkdir($try, 0700, true) || @is_dir($try)) && @is_writable($try)) {
+            $dir = $try;
+            break;
+        }
+    }
+    if ($dir === null) {
+        error_log('[contact.php] no writable folder for the rate limit');
         return false;   // never block real people because of a server folder problem
     }
     $ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
