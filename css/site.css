@@ -257,6 +257,8 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 .hero .text{grid-area:text}
 .hero h1{font-size:clamp(36px,10.4vw,72px);line-height:1.04}
 .hero h1 span{display:block}
+/* A little air between the three tagline lines (client 14/12). */
+.hero h1 span+span{margin-top:.16em}
 /* Keep each tagline line on one line: the longest line is about 12.1em wide, so cap it at the column width. */
 .hero .text{container-type:inline-size}
 .hero h1 span{font-size:min(1em,max(26px,8.1cqi))}
@@ -331,6 +333,9 @@ details .ans{padding:0 18px 18px;color:var(--soft)}
 .contact h2 em{font-style:italic;color:var(--gold2)}
 .perks{display:grid;gap:14px;margin-top:24px}
 .perks div{display:flex;gap:14px;align-items:center;font-size:16px}
+.perks .iglink{display:flex;gap:14px;align-items:center;font-size:16px;color:var(--ink);text-decoration:none;justify-self:start}
+.perks .iglink .handle{color:var(--gold2)}
+.perks .iglink:hover .handle{text-decoration:underline}
 form{display:grid;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px}
 label{font-size:14px;color:var(--soft);display:grid;gap:6px}
 input,textarea{font:16px Inter,sans-serif;padding:14px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
@@ -407,6 +412,8 @@ footer .wrap{display:grid;justify-items:center;gap:18px}
 footer img{width:64px;height:64px;border-radius:50%}
 footer .links{flex-wrap:wrap;justify-content:center;gap:4px 18px}
 footer .links a{font-size:14px;padding-block:12px}
+footer .links .ig{display:inline-flex;align-items:center;gap:7px}
+footer .igi{width:17px;height:17px;flex:none}
 footer p{margin:0}
 .fmeta{display:grid;gap:6px}
 .credit{font-size:13px;opacity:.85}
