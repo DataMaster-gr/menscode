@@ -258,7 +258,8 @@ nav .wrap{display:flex;align-items:center;gap:14px}
 .hero h1{font-size:clamp(36px,10.4vw,72px);line-height:1.04}
 .hero h1 span{display:block}
 /* A little air between the three tagline lines (client 14/12). */
-.hero h1 span+span{margin-top:.16em}
+.hero h1 span{line-height:1.12}
+.hero h1 span+span{margin-top:.3em}
 /* Keep each tagline line on one line: the longest line is about 12.1em wide, so cap it at the column width. */
 .hero .text{container-type:inline-size}
 .hero h1 span{font-size:min(1em,max(26px,8.1cqi))}
@@ -496,6 +497,8 @@ footer p{margin:0}
   .hero{padding-top:0}
   .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:". photo" "text photo" "cta photo" ". photo";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,48px);row-gap:0;padding-block:clamp(24px,5svh,48px)}
   .hero h1{font-size:min(clamp(34px,4.8vw,72px),10.5svh)}
+  .hero h1 span{line-height:1.04}
+  .hero h1 span+span{margin-top:.16em}
   .hero .lead{font-size:clamp(16.5px,1.5vw,19px)}
   .hero .cta{margin-top:clamp(20px,3.5svh,34px)}
   .photo{max-width:none;aspect-ratio:auto;height:clamp(260px,calc(100svh - 170px),640px);align-self:center}
